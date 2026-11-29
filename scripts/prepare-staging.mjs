@@ -1,0 +1,10 @@
+import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+const {build}=createRequire(new URL('../backend/tooling/node_modules/wrangler/package.json',import.meta.url))('esbuild');
+const base='.local/phase3/pages';await mkdir(base+'/public',{recursive:true});
+await cp('frontend/pages-dist',base+'/public',{recursive:true,force:true});
+await build({entryPoints:['deployment/staging/pages-worker.ts'],outfile:base+'/public/_worker.js',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true});
+await writeFile(base+'/public/_routes.json',JSON.stringify({version:1,include:['/api/*'],exclude:[]},null,2));
+const routes=JSON.parse(await readFile(base+'/public/_routes.json','utf8'));if(routes.include.join()!=='/api/*')throw new Error('Function routing must be API-only');
+const html=await readFile(base+'/public/aeust-life/demo/index.html','utf8');if(!html.includes('校方展示空間'))throw new Error('Missing staging-only Demo page');
+console.log('Staging static artifact, real-sitekey Demo page, API-only proxy and service config prepared. No secrets included.');

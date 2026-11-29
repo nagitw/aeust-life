@@ -1,3 +1,4 @@
+import { handleDemo } from './demo.ts';
 import { verifyChallenge } from './turnstile.ts';
 import type { Env } from './types.ts';
 import { validateFeedback } from '../../shared/feedback.ts';
@@ -49,6 +50,7 @@ async function readBody(request: Request): Promise<string | null> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const path = new URL(request.url).pathname;
+    if (path.startsWith('/api/demo/')) return handleDemo(request, env);
     if (path === '/api/health') {
       return request.method === 'GET'
         ? response(200, { ok: true, service: 'aeust-life-api' })
@@ -96,6 +98,7 @@ export default {
       }
       const validation = validateFeedback(payload);
       if (!validation.ok) return response(400, { ok: false, message: validation.message }, origin);
+      if (env.ENVIRONMENT === 'staging' && env.DEMO_ENABLED === 'true' && !validation.value.content.startsWith('[DEMO-SYNTHETIC]')) return response(400, { ok: false, message: 'Staging 僅接受明確標示的合成內容。' }, origin);
       const challenge = await verifyChallenge(request, env);
       if (!challenge.ok) return response(challenge.status, { ok: false, message: '安全驗證未完成，請重新驗證後再試。內容已保留。' }, origin);
       // A unique primary key prevents concurrent replays even during Siteverify convergence.

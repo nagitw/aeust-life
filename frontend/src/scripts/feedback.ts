@@ -32,7 +32,7 @@ export function setupFeedbackForm() {
         const api = (window as Window & { turnstile?: ChallengeApi }).turnstile;
         if (!api) { unavailable(); return; }
         widgetId = api.render('#feedback-challenge', {
-          sitekey, action: 'feedback', size: 'flexible', theme: 'auto',
+          sitekey, action: 'feedback', size: (document.querySelector('#feedback-challenge')?.clientWidth ?? 0) < 300 ? 'compact' : 'flexible', theme: 'auto',
           callback: (token: string) => { challengeToken = token; challengeReady = true; updateSubmit(); },
           'expired-callback': unavailable, 'error-callback': unavailable,
         });
@@ -53,6 +53,10 @@ export function setupFeedbackForm() {
     if (!challengeReady) { unavailable(); return; }
     const fields = new FormData(form);
     const input = { type: fields.get('type'), content: fields.get('content'), website: fields.get('website') };
+    if (form.dataset.demoMode === 'true' && !String(input.content ?? '').trim().startsWith('[DEMO-SYNTHETIC]')) {
+      status.textContent = 'Staging 僅接受以 [DEMO-SYNTHETIC] 開頭的合成內容，請勿填入真實個資。';
+      status.className = 'form-status error'; return;
+    }
     const validation = validateFeedback(input);
     if (!validation.ok) {
       status.textContent = validation.message;

@@ -12,6 +12,10 @@ export interface Env {
   ENVIRONMENT: 'local' | 'staging' | 'production';
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_HOSTNAME?: string;
+  DEMO_ENABLED?: string;
+  DEMO_LOGIN_HASHES?: string;
+  DEMO_SESSION_SECRET?: string;
+  DEMO_LOGIN_LIMITER?: RateLimiter;
   FEEDBACK_LIMITER: RateLimiter;
   GLOBAL_LIMITER: RateLimiter;
 }
