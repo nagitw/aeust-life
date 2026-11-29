@@ -1,6 +1,6 @@
 # AEUST Life Pilot1.0 — Release status
 
-Current Phase: local integration/QA checkpoint; remote and school acceptance gates remain blocked. **Release Readiness: NO-GO.** Pilot1.0 is not complete and no candidate tag is eligible.
+Current Phase: Phase II release-blocker resolution, local implementation and targeted verification complete for accessible scope; external approval/access gates remain blocked. **Release Readiness: NO-GO.** Pilot1.0 is not complete and no candidate tag is eligible.
 
 ## Completed Tasks
 - Fetched/inventoried available Git refs and clean alternate worktree; compared main and preserved working version, with actual Playwright screenshots.
@@ -13,7 +13,7 @@ Current Phase: local integration/QA checkpoint; remote and school acceptance gat
 - Wrote architecture/acceptance/governance, Free-tier/PQC, Pi service/runbook and release reports without duplicating existing canonical design/privacy/deployment docs.
 - Prepared44-image offline evidence fallback; no server needed to open .local/pilot-offline-demo/index.html.
 
-## Verified Results
+## Verified Results — trusted Phase I checkpoint (no unnecessary full rerun)
 - Frontend/backend/test TypeScript checks PASS; frontend0 errors/warnings/hints.
 - Root tests48/48 PASS (includes2 synthetic backup/restore drills); Bot check/build and83/83 offline tests PASS.
 - Static and Pages builds12 pages PASS; link/asset/CSP/404/base-path checks PASS.
@@ -37,7 +37,7 @@ Current Phase: local integration/QA checkpoint; remote and school acceptance gat
 - Create a reviewed RC/tag only after mandatory gates; production deployment/DB/permission/destructive/paid changes require separate explicit approval.
 
 ## Blockers
-Two asynchronous questions remain pending: alternate full-version source and school identity/account scope. No Cloudflare staged-resource/account configuration, demo domain, test Discord guild or Raspberry Pi access verified. No production permission inferred.
+Pending: exact alternate-version source, Cloudflare login/account/zone/staging hostname plus approval packet B1–8, authorized Pi SSH target/test guild, and school identity/governance decisions. Repository rename to nagitw/aeust-life verified; full GitHub branch/PR/artifact/deployment search performed. Wrangler unauthenticated. No external approval inferred from elapsed time.
 
 ## Security Findings
 Initial known dependency High findings were fixed (website5, tooling1). Scoped independent anti-bot review found no Critical/High/Important defect; full application/remote audit is incomplete. Website accounts/admin/MFA are MISSING; optional web-ticket bridge is unwired. Bot signal handler does not prove in-flight draining. Retention policy remains pending. PQC platform availability is not a measured end-to-end guarantee.
@@ -50,3 +50,21 @@ Base1bcfa41f1589a799845860df148b6736448b6ab6. Integration code checkpoint:8b100d
 
 ## Next Action
 Review this concrete checkpoint and resolve identity/source/staging/device/school blockers. No subjective progress percentage: mandatory acceptance scope is still open. Full evidence and limitations: ACCEPTANCE.md and docs/release/{test-report,security-report,ui-regression,known-issues,release-notes}.md.
+
+## Phase II Completed / Verified
+- Read-only GitHub recovery: repo redirects to nagitw/aeust-life; only known main/events heads,0 PRs/artifacts/forks, no new complete version. Current Pages URL returns200; legacy seraphforge Pages URL404. No new merge/worktree/UI rewrite justified.
+- Demo-only Node auth implements generated synthetic identities, scrypt code hashes, hashed random sessions, role checks, expiry/revocation/account deletion and bounded per-account login attempts; no public or formal school authentication endpoint.
+- Additive migration0002 + demo governance: retention disabled unless explicitly set, admin-only retention/delete/review/audit, atomic audit+delete rollback, deletion tombstones protect against valid-token replay. No remote migration applied.
+- Pi installation/rollback/backup/health/log examples prepared. Plan default, exact reviewed release, fresh-install refusal, exact /usr/bin/node validation, no automatic registration/start. Backup CLI WAL/no-overwrite verified; systemd rollback guard tested using actual Bash helper and mocked states.
+- Final new-controls suite:12 PASS,1 explicit POSIX SKIP. Earlier affected API/backup/migration/auth/governance suite27 PASS (overlaps new controls; not additive coverage). Turnstile/NAT model3 PASS. Test TypeScript PASS, Bash/JS syntax checks and git whitespace PASS.
+- Local D1 migration0002 apply/reapply, post-deletion replay denial, actual binding metadata and disposable schema rollback/reapply PASS. This is not remote D1 CRUD/rollback proof.
+- OpenSSL3.5.9 performed an actual loopback TLS1.3 handshake, X25519MLKEM768, TLS_AES_256_GCM_SHA384, certificate verification OK. Staging probe BLOCKED with no endpoint; edge/origin/D1/Discord independently unverified.
+- Local synthetic controls rehearsal PASS. Staging readiness checker correctly BLOCKED on placeholder origin/zone/UUID/public key; tested against production targets, shared namespaces and embedded secrets.
+- Scoped independent review: Pi backup/runtime/rollback defects corrected; no remaining important finding in reviewed scope. Real ARM64, POSIX permissions and actual Discord/systemd still unverified.
+- No198 screenshot rerun or Bot83-test rerun; no global UI, Bot runtime or dependency change. Original trusted48/83/198/44/Lighthouse/audits are preserved rather than presented as new runs.
+
+## Phase II Required Decisions / Readiness
+User: supply missing version source or confirm known events branch; approve/account-login/hostname for docs/release/phase-2-blockers.md B1–8; supply exact authorized Pi SSH alias/host/user/port and test guild. Do not paste secrets.
+School: confirm pilot account/admin scope, actual approved SSO protocol/provider/contact, minimal subject/eligibility/role lifecycle, admin MFA/test accounts, controller/contact/retention/deletion/moderation/incident authority. No provider or legal responsibility assumed.
+Staging readiness: **PREPARATION ONLY / BLOCKED** pending account/domain/widget/UUID/secrets and explicit external-operation approval. Production: **NO-GO**. No public demo auth, live Turnstile matrix, Staging PQC or Pi deployment claimed.
+Exact commands/evidence, integration/source conclusions and approval scope: docs/release/phase-2-blockers.md. Latest Phase II commit reference will be recorded after staging review; code base remains de9dfff until then.

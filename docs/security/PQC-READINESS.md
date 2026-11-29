@@ -38,3 +38,11 @@ Cloudflare's free availability must be confirmed for the actual account/hostname
 Standards: [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final). These links identify references, not a compliance claim.
 
 Free availability reference: Cloudflare's official [2025 Impact Report](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7koyyovVxIqK8zdG1pqo6O/232476d0cc224d793025546295e68b20/Impact-Report-2025_01282026.pdf) states its policy of providing PQC free by default for all customers. The live project/account/hostname negotiation is still unverified. [Automatic origin key exchange](https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/) is documented for all plans and selects X25519MLKEM768 when the origin supports it; no such deployed origin was verified here.
+
+## Phase II actual toolchain verification
+OpenSSL3.5.9 (Git bundled) advertises and actually negotiated X25519MLKEM768 in a loopback client/server TLS1.3 test via scripts/verify-pqc-local.mjs. Negotiated cipher TLS_AES_256_GCM_SHA384, verified localhost certificate, classical Ed25519 signature. Command/result recorded in .local/pqc-lab-*/report.json; private ephemeral lab key stays ignored. This validates tooling, not Cloudflare or post-quantum authentication.
+
+scripts/verify-staging-tls.mjs performs certificate/hostname-verified TLS1.3 hybrid probe only when exact STAGING_ORIGIN is supplied; current result BLOCKED with no network request. Browser-to-edge, edge-to-origin, D1 storage and Discord transport remain unverified independently. Existing Pages reference is served by GitHub.com, not a recovered Cloudflare staging environment.
+
+## Phase II cryptographic inventory delta
+The isolated Node Demo model now uses native scrypt with per-account random128-bit salt for high-entropy generated demo login codes; random256-bit opaque session tokens are stored as SHA-256 digests and expire in30minutes. This model is not bundled into the public Worker and does not select a production school password algorithm. No custom crypto or experimental dependency introduced. Formal school authentication, application encryption, D1-at-rest assurances and Discord TLS remain separate unverified boundaries.

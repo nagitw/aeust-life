@@ -22,3 +22,4 @@ test-results/
 backend/wrangler.production.jsonc
 .DS_Store
 Thumbs.db
+backend/wrangler.staging.jsonc

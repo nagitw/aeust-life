@@ -13,7 +13,7 @@ WorkingDirectory=/var/lib/aeust-life
 Environment=NODE_ENV=production
 Environment=TICKET_DB_PATH=/var/lib/aeust-life/tickets.sqlite
 EnvironmentFile=/etc/aeust-life/ticket-bot.env
-ExecStart=/usr/bin/node /opt/aeust-life/ticket-bot/dist/main.js
+ExecStart=/usr/bin/node /opt/aeust-life/current/ticket-bot/dist/main.js
 Restart=on-failure
 RestartSec=35
 TimeoutStopSec=30
@@ -25,6 +25,8 @@ ProtectHome=true
 ProtectSystem=strict
 ReadWritePaths=/var/lib/aeust-life
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=100
 StandardOutput=journal
 StandardError=journal
 

@@ -7,6 +7,7 @@ export function openLocalDatabase(filename = ':memory:') {
   const sqlite = new DatabaseSync(filename);
   sqlite.exec('PRAGMA foreign_keys = ON');
   sqlite.exec(readFileSync(new URL('../database/migrations/0001_feedback.sql', import.meta.url), 'utf8'));
+  sqlite.exec(readFileSync(new URL('../database/migrations/0002_pilot_governance.sql', import.meta.url), 'utf8'));
   const db: FeedbackDatabase = {
     prepare(sql) {
       const statement = sqlite.prepare(sql);

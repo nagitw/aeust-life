@@ -32,3 +32,45 @@ Initial failures were retained and investigated: absent frontend/dist after runn
 Install the measurement tool into ignored local storage only: `npm install --prefix .local/lighthouse-tools --ignore-scripts lighthouse@13.6.0`, then `node scripts/check-lighthouse-local.mjs`. Windows defaults to Edge; other hosts must provide CHROME_PATH. JSON/HTML report is .local/lighthouse/pilot.report.*. This is a local homepage mobile simulation, not production/CDN benchmarking.
 
 Final follow-up: acceptance-light/dark each22 captures PASS,0 page errors,0 overflow,0 selected axe violations and0 exact PNG regressions (44 total). WCAG2.1 A label findings were fixed, not excluded. Actual Worker D1 binding changes1/0 verified through getPlatformProxy with remoteBindings=false/envFiles=[]/persist=false; Wrangler CLI intentionally omits this metadata. Failed CLI-shape assertions and a deprecated direct-Miniflare probe were investigation attempts, not product passes.
+
+## Phase II exact commands and results
+
+```text
+gh api repos/seraphforge/aeust-life
+  -> full_name nagitw/aeust-life
+gh api repos/nagitw/aeust-life/branches --paginate
+  -> main1bcfa41, feature/events-v0.3 1e9e6bd
+gh pr list --repo seraphforge/aeust-life --state all --limit 100 --json number,title,headRefName,headRefOid,baseRefName,state,url,author
+  -> []
+gh api repos/seraphforge/aeust-life/actions/artifacts --paginate
+  -> total_count0
+gh api repos/nagitw/aeust-life/deployments/7273078074/statuses
+  -> known main deployment success; no alternate Cloudflare endpoint
+node backend/tooling/node_modules/wrangler/bin/wrangler.js whoami
+  -> unauthenticated; no login or resource creation performed
+node --test --test-isolation=none tests/demo-auth.test.ts tests/pilot-governance.test.ts tests/api.test.ts tests/turnstile.test.ts tests/migration.test.ts tests/backup.test.ts
+  ->27 PASS at initial integration (before extra shared-IP case)
+node --test --test-isolation=none tests/demo-auth.test.ts tests/pilot-governance.test.ts tests/pi-tools.test.ts tests/staging-readiness.test.ts
+  ->12 PASS,1 POSIX permission/symlink SKIP on Windows
+node --test tests/turnstile.test.ts
+  ->3 PASS; simulated Siteverify/NAT, real local SQLite, not live cloud evidence
+npm run check:tests
+  ->PASS
+npm run test:d1
+  ->PASS local migration/reapply, persistence, deleted-token replay guard, binding metadata, disposable rollback/reapply
+node scripts/pilot-controls-demo.ts
+  ->local synthetic auth/retention/delete/revocation/audit rehearsal PASS
+node scripts/verify-pqc-local.mjs
+  ->actual local TLS1.3 / X25519MLKEM768 / cert Verification OK
+node scripts/verify-staging-tls.mjs
+  ->BLOCKED, no STAGING_ORIGIN, no network request
+node scripts/check-staging-readiness.mjs
+  ->BLOCKED, placeholder origin/zone/UUID/public widget key
+"C:/Program Files/Git/bin/bash.exe" -n ticket-bot/deploy/install-pi.sh
+"C:/Program Files/Git/bin/bash.exe" -n ticket-bot/deploy/rollback-pi.sh
+  ->syntax PASS only, not ARM64/systemd execution
+git diff --check
+  ->PASS
+```
+
+API/controls test groups overlap; no summed total is claimed. No new packages, paid services, global UI changes or original Bot runtime changes. Source protection and final commit reference are verified before final report. Readiness remains NO-GO.

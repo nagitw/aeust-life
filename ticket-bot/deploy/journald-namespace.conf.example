@@ -1,0 +1,8 @@
+# Optional namespaced journald policy example; operator approval required.
+# Do NOT install as global journald.conf. Confirm LogNamespace support first.
+# File: /etc/systemd/journald@aeust-ticket.conf
+# Pair with LogNamespace=aeust-ticket in a reviewed service drop-in.
+[Journal]
+Storage=persistent
+SystemMaxUse=64M
+MaxRetentionSec=7day

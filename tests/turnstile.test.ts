@@ -37,3 +37,14 @@ test('production replay remains one real database row even when Siteverify accep
     assert.match(String(row.id), /^challenge-v1:[a-f0-9]{64}$/);
   } finally { t.mock.restoreAll(); sqlite.close(); }
 });
+
+test('synthetic staging clients sharing an IP can submit distinct challenges and receive explicit429 at coarse cap',async t=>{
+ const {env,sqlite}=setup();env.ENVIRONMENT='staging';env.FEEDBACK_LIMITER=localLimiter(2);env.GLOBAL_LIMITER=localLimiter(100);
+ t.mock.method(globalThis,'fetch',async()=>Response.json({...valid,challenge_ts:new Date().toISOString()}));
+ try{
+  const responses=await Promise.all([worker.fetch(request('synthetic-student-A'),env),worker.fetch(request('synthetic-student-B'),env)]);
+  assert.deepEqual(responses.map(r=>r.status),[201,201]);assert.equal(sqlite.prepare('SELECT count(*) AS n FROM feedback').get()!.n,2);
+  const limited=await worker.fetch(request('synthetic-student-C'),env);assert.equal(limited.status,429);assert.equal(limited.headers.get('Retry-After'),'60');
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM feedback').get()!.n,2);
+ }finally{t.mock.restoreAll();sqlite.close();}
+});

@@ -45,3 +45,18 @@ Release decision: **NO-GO**. This ledger separates measured local results from u
 11–15: separate test-guild Student A/B isolation; Developer reply/recover; close only disposable synthetic ticket with approval.
 15–18: security boundaries, dashboard aggregate health/free-tier budgets, PQC report with measured vs unverified distinction.
 18–20: school checklist, remaining decisions and rollback. If network fails, show clearly dated local screenshots/video and test report; do not claim offline recording proves live availability.
+
+## Phase II acceptance update
+
+| Additional gate | State | Evidence |
+|---|---|---|
+| Search authorized GitHub repository including PR/artifacts/deployments | VERIFIED search / BLOCKED source | Rename nagitw; only known two branches,0 PRs/artifacts/forks; current Pages200/legacy404; no second full version recovered |
+| Isolated Demo authentication model | PARTIAL | Executable Node model and synthetic rehearsal; expiry/roles/deletion/revocation verified, no public endpoint or school SSO |
+| Retention/deletion/moderation/admin audit controls | PARTIAL | Demo-only guarded SQLite control plane, default-disabled retention, transactional audit, deletion replay tombstones; not a production D1 auth adapter |
+| New migration / schema rollback | VERIFIED LOCAL | Wrangler local D1 apply/reapply, post-deletion replay prevention, isolated rollback/reapply preserving feedback; remote approval pending |
+| Pi operational scripts | PARTIAL | Plan-default install/code rollback, backup/health/logging examples;12 new-control tests PASS with1 POSIX case SKIP; no actual device/systemd execution |
+| PQC toolchain | VERIFIED LOCAL LAB | OpenSSL3.5.9 actual TLS1.3/X25519MLKEM768 handshake with cert verification; Cloudflare boundaries BLOCKED |
+| Real Staging provisioning/CRUD/Turnstile | BLOCKED | Wrangler unauthenticated, placeholders rejected; B1–8 operation list prepared, no external approval/access |
+| School governance decisions | BLOCKED | Minimal5-question decision list in phase-2-blockers.md; no legal/compliance certification claim |
+
+Trusted prior48 website /83 Bot /198 responsive /44 follow-up results retained. No full UI or Bot rerun was needed; Phase II evidence is limited to changed controls, affected API/migrations and toolchain. Do not add overlapping test groups into an inflated total. Production remains **NO-GO**; no RC tag.

@@ -30,3 +30,8 @@ Website integration is not active in main.ts. Existing optional WebStore/WebDisc
 
 ## Local synthetic recovery evidence
 `node --test tests/backup.test.ts` now passes2/2: SQLite backup API restores feedback content/integrity and primary-key replay uniqueness into a fresh file, and restores Bot active reservation/interaction claim/30s lease invariants. Both use generated synthetic databases and never connect to Discord. This does not verify Debian/ARM64, a production volume, D1 Time Travel or measured RPO/RTO.
+
+## Phase II deployment helpers
+See ticket-bot/deploy/install-pi.sh and rollback-pi.sh. Both default to --plan and require exact reviewed commit(s); neither starts/registers Bot automatically. Build/install dependencies on the target ARM64 environment first. Installer uses /usr/bin/node, root-owned versioned releases and /opt/aeust-life/current; it refuses existing service/current/secrets instead of overwriting. Apply requires separate explicit operator approval. Rollback requires confirmed inactive/dead/no job, a verified backup and operator-controlled maintenance window; switches code only, retains DB/secrets, then waits for approved restart.
+
+`node ticket-bot/deploy/backup-sqlite.mjs SOURCE NEW_DEST` uses native SQLite online backup, exclusive0600 destination and integrity check; refuses existing output. Use an operator-controlled private directory; failed private outputs are not automatically deleted. CLI WAL/no-overwrite test passes locally; POSIX permissions need Linux acceptance. `health-check.mjs` reports process/lease only and explicitly does not claim Discord roundtrip health. Optional namespaced journald example proposes7-day/64MiB limits for review; it is not a school retention decision or an applied global change.
