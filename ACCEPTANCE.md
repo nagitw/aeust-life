@@ -60,3 +60,16 @@ Release decision: **NO-GO**. This ledger separates measured local results from u
 | School governance decisions | BLOCKED | Minimal5-question decision list in phase-2-blockers.md; no legal/compliance certification claim |
 
 Trusted prior48 website /83 Bot /198 responsive /44 follow-up results retained. No full UI or Bot rerun was needed; Phase II evidence is limited to changed controls, affected API/migrations and toolchain. Do not add overlapping test groups into an inflated total. Production remains **NO-GO**; no RC tag.
+
+## Phase III activation gate
+
+| Gate | State | Evidence |
+|---|---|---|
+| OAuth usable from actual release worktree |VERIFIED |Wrangler4.169.1 whoami from386306a/release/pilot-1.0 |
+| Existing external-resource inventory |VERIFIED |D1/Pages/Workers/Turnstile/zones all0; CLI cross-check; no plan subscriptions returned |
+| Correct same-origin staging architecture |PREPARED |Pages static + API-only service proxy to existing rate-limited Worker; no DNS zone required; not implemented/deployed yet |
+| Free-tier/current usage |PARTIAL |Official limits rechecked, account inventory observed; actual usage/CPU remains unmeasured |
+| External B1–B8 operations |AWAITING APPROVAL |Exact account/names/scope/commands in phase-3-activation.md; no resource or data changes performed |
+| Public Demo login / live API / Turnstile / PQC |BLOCKED |Node local model and prior local tests are not live staging evidence |
+
+Original100 source files rechecked unchanged; prior48/83/198/44 results preserved without unrelated reruns. Demo and Production both remain NO-GO before actual approved deployment and acceptance.

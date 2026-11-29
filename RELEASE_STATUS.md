@@ -1,6 +1,6 @@
 # AEUST Life Pilot1.0 — Release status
 
-Current Phase: Phase II release-blocker resolution, local implementation and targeted verification complete for accessible scope; external approval/access gates remain blocked. **Release Readiness: NO-GO.** Pilot1.0 is not complete and no candidate tag is eligible.
+Current Phase: Phase III Cloudflare Staging activation — read-only inventory complete; awaiting explicit B1–B8 external-operation approval. **Release Readiness: NO-GO.** Pilot1.0 is not complete and no candidate tag is eligible.
 
 ## Completed Tasks
 - Fetched/inventoried available Git refs and clean alternate worktree; compared main and preserved working version, with actual Playwright screenshots.
@@ -37,7 +37,7 @@ Current Phase: Phase II release-blocker resolution, local implementation and tar
 - Create a reviewed RC/tag only after mandatory gates; production deployment/DB/permission/destructive/paid changes require separate explicit approval.
 
 ## Blockers
-Pending: exact alternate-version source, Cloudflare login/account/zone/staging hostname plus approval packet B1–8, authorized Pi SSH target/test guild, and school identity/governance decisions. Repository rename to nagitw/aeust-life verified; full GitHub branch/PR/artifact/deployment search performed. Wrangler unauthenticated. No external approval inferred from elapsed time.
+Pending: exact alternate-version source, Cloudflare login/account/zone/staging hostname plus approval packet B1–8, authorized Pi SSH target/test guild, and school identity/governance decisions. Repository rename to nagitw/aeust-life verified; full GitHub branch/PR/artifact/deployment search performed. Historical Phase II: Wrangler was unauthenticated. Phase III now verifies OAuth works from the isolated worktree; see latest section. No external approval inferred from elapsed time.
 
 ## Security Findings
 Initial known dependency High findings were fixed (website5, tooling1). Scoped independent anti-bot review found no Critical/High/Important defect; full application/remote audit is incomplete. Website accounts/admin/MFA are MISSING; optional web-ticket bridge is unwired. Bot signal handler does not prove in-flight draining. Retention policy remains pending. PQC platform availability is not a measured end-to-end guarantee.
@@ -68,3 +68,13 @@ User: supply missing version source or confirm known events branch; approve/acco
 School: confirm pilot account/admin scope, actual approved SSO protocol/provider/contact, minimal subject/eligibility/role lifecycle, admin MFA/test accounts, controller/contact/retention/deletion/moderation/incident authority. No provider or legal responsibility assumed.
 Staging readiness: **PREPARATION ONLY / BLOCKED** pending account/domain/widget/UUID/secrets and explicit external-operation approval. Production: **NO-GO**. No public demo auth, live Turnstile matrix, Staging PQC or Pi deployment claimed.
 Exact commands/evidence, integration/source conclusions and approval scope: docs/release/phase-2-blockers.md. Phase II code checkpoint:cd17dcd13ffb3e25e07a6780bd14ef02163b3133 on release/pilot-1.0, based on de9dfff. Original100 paths SHA-256 recheck PASS. No external resource or production state changed.
+## Phase III Read-only Inventory / Approval Gate
+- Confirmed isolated worktree release/pilot-1.0 at386306a; original100 files SHA-256 unchanged. Preserved .dorm-v2 fragment remains untracked.
+- Wrangler4.169.1 OAuth works here; intended account IDc4d0a04e873e0f56ddad68241dfae0c0. No credentials printed/committed.
+- Live GET/CLI inventory:0 D1,0 Pages,0 Workers,0 Turnstile,0 DNS zones. Subscriptions API returns no plans; no billing/permissions changed. Pages custom-list pagination400 preserved; authoritative Wrangler CLI returned[].
+- Existing Astro static + Worker/D1/rate-limit architecture retained. Pages lacks existing ratelimits binding in installed validator; recommend existing Worker behind a minimal Pages API service-binding proxy on pages.dev because no zone is available. No SSR migration or third UI.
+- Local ignored config drafts use requested names aeust-life-staging-db / aeust-life-staging / aeust-life-staging-api; no UUID/sitekey invented. Proposed pages.dev URL is not a deployed URL.
+- Public Demo login is still absent; Node demo-local model cannot be claimed as a deployed Worker login. Worker-compatible adapter/security tests remain a B6 gate, without selecting formal SSO.
+- Official Free quotas rechecked. Actual account historical usage/CPU unmeasured; no paid resources/upgrade.
+- No remote create, migration, secret upload, deployment, DNS edit or Production write. No unrelated large tests rerun.
+- Concrete B1–B8 impact/commands/Free budget and exclusions: docs/release/phase-3-activation.md. Request human approval before external mutations. DemoNO-GO; ProductionNO-GO.
