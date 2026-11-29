@@ -46,7 +46,7 @@ Initial known dependency High findings were fixed (website5, tooling1). Scoped i
 See docs/release/changed-files.txt for reviewed integration snapshot paths. It includes inherited user work preserved on this branch, not all newly authored by this task. The four unconnected ticket-bot/.dorm-v2 source/test files remain preserved but excluded from release snapshot. Local backups, DBs, screenshots and tooling caches remain ignored.
 
 ## Git Commits
-Base1bcfa41f1589a799845860df148b6736448b6ab6. Integration checkpoint commit pending final staging review; reference will be appended after commit. No push/merge/candidate tag/deployment.
+Base1bcfa41f1589a799845860df148b6736448b6ab6. Integration code checkpoint:8b100d820cb88725c30b5bc81804d8855610bb56 (141 reviewed snapshot paths, including preserved inherited features). Original100-file backup hash recheck PASS after staging. No push/merge/candidate tag/deployment.
 
 ## Next Action
 Review this concrete checkpoint and resolve identity/source/staging/device/school blockers. No subjective progress percentage: mandatory acceptance scope is still open. Full evidence and limitations: ACCEPTANCE.md and docs/release/{test-report,security-report,ui-regression,known-issues,release-notes}.md.

@@ -6,6 +6,6 @@
 - Fixed Bot WebDiscordGateway constructor to use erasable TypeScript syntax.
 - Added nonlocal Turnstile server validation, narrow CSP challenge origin, browser widget lifecycle and atomic replay protection using existing primary key; no Schema change.
 - Added focused security tests, provenance/status/acceptance, PQC/free-budget and Pi operational artifacts.
-- Dependency security updates in progress; consult actual audit/test report before release.
+- Astro7.4.13/Wrangler4.169.1 and compatible transitive security fixes; all3 release dependency audits0 known vulnerabilities. Consult actual audit/test report for limits.
 
 Inherited work includes existing Events/Food/Hangouts/Marketplace/Housing and Ticket Bot; it is preserved, not represented as newly developed in this release task.

@@ -13,3 +13,6 @@ The Master Engineering Directive explicitly authorizes continuous reversible wor
 - [ ] Provide offline demo evidence package and concrete pending remote acceptance list.
 
 Rulings: no full branch merge (available event branch is older/inconsistent and local EventGuide is richer); no auth invention (school SSO/identity is an explicit architecture decision); no production tag/deployment (release currently NO-GO); platform PQC availability is not a measured handshake.
+
+## Concrete checkpoint and remaining authority
+Code checkpoint8b100d820cb88725c30b5bc81804d8855610bb56. Required source/identity questions remain unanswered; staged Cloudflare resources, actual test guild and Pi access are not available in this session. No new architecture, public demo URL, role changes, production state changes or paid service is inferred. Local reversible work is saved for continuation; full Pilot1.0 completion remains NO-GO.
