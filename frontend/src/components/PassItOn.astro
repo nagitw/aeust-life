@@ -1,0 +1,154 @@
+---
+import { itemCategories as categories, circulationItems, itemPresentation } from '../data/pass-it-on';
+---
+<div class="shell pass-it-on">
+  <a class="breadcrumb" href={`${import.meta.env.BASE_URL}explore/`}>← 回到探索</a>
+  <section class="pass-hero" aria-labelledby="pass-title">
+    <div>
+      <p class="eyebrow">AEUST LIFE / PASS IT ON / V2 · 籌備中</p>
+      <h1 id="pass-title">拾愛循環<span>PASS IT ON</span></h1>
+      <p class="slogan">讓用不到的物品，繼續走進需要它的日常。</p>
+      <p class="muted">讀完的二手書、穿不下但仍堪用的衣物，都可能被下一個人好好使用。先延長物品的使用時間，減少閒置與浪費，再一起探索公益交換的可能。</p>
+      <div class="pass-actions"><a class="button dark" href="#items">查看物品資訊 ↘</a><a class="text-link" href="#理念">認識參與流程 →</a></div>
+    </div>
+    <aside class="price-note" aria-label="規劃中的公益機制">
+      <span class="mono">ONE ITEM. MORE POSSIBILITIES.</span>
+      <p>規劃中的每件公益交換金額</p><strong><small>NT$</small>10</strong>
+      <p>希望以小額公益交換支持國際志工團隊。金額、執行單位與款項處理方式仍待確認，尚未開始收款或募款。</p>
+      <span class="note-label">籌備中 · 非正式售價或付款通知</span>
+    </aside>
+  </section>
+
+  <p class="demo-notice"><strong>籌備中 · 尚未開放收件與交換</strong><br />目前沒有已確認的物品庫存。本計畫尚未確認與圖書館或其他單位的正式合作；收件地點、時間、資格、收款及捐款流程皆待確認。請勿自行送交物品或付款。</p>
+
+  <section class="pass-section" id="items" data-pass-items aria-labelledby="items-title">
+    <div class="section-heading"><div><p class="eyebrow">01 / FIND YOUR NEXT STORY</p><h2 id="items-title">下一段故事，從這裡開始。</h2></div><p>僅刊登已確認的物品資訊<br />提供、預約與交換功能籌備中。</p></div>
+    <form class="item-filters" aria-label="搜尋與篩選物品" hidden>
+      <label>物品名稱或關鍵字<input type="search" name="keyword" placeholder="搜尋物品名稱、簡介或品況" autocomplete="off" aria-describedby="item-search-help" /></label>
+      <label>物品分類<select name="category"><option value="">全部分類</option>{categories.map(category => <option value={category.id}>{category.name}</option>)}</select></label>
+      <button class="button" type="reset">清除條件</button>
+    </form>
+    <p class="small-note" id="item-search-help">搜尋可搭配分類使用；以空格分隔多個關鍵字時，會顯示同時符合的物品。</p>
+    <noscript><p class="small-note">目前顯示全部已確認物品；啟用 JavaScript 後可搜尋與篩選。</p></noscript>
+    <p class="results" role="status" aria-live="polite" aria-atomic="true" data-item-count>共 {circulationItems.length} 件已確認物品</p>
+    <div class="item-grid">{circulationItems.map(item => {
+      const view = itemPresentation(item);
+      const category = categories.find(category => category.id === item.category);
+      return <article class="item-card" data-item data-category={item.category} data-search={[item.name, item.description, item.condition].filter(Boolean).join(' ')}>
+        <div class="item-copy"><span class="demo-label">{category?.name ?? '分類待確認'} · {view.status}</span><div class="item-heading"><h3>{view.name}</h3></div><p>{view.description}</p><dl><dt>品況</dt><dd>{view.condition}</dd><dt>物品狀態</dt><dd>{view.status}</dd></dl><p class="pickup">交換方式、地點與時間待確認。</p><button class="button" type="button" disabled>預約與交換（籌備中）</button></div>
+      </article>;
+    })}</div>
+    <div class="empty-state" data-item-empty hidden={circulationItems.length > 0}><h3 data-empty-title>目前沒有已確認的物品。</h3><p data-empty-description>二手書與衣物的收件、品況確認及交換規則仍在籌備中；確認資訊後才會刊登。</p></div>
+    <p class="small-note">「待確認」與「整理中」不代表可以領取；即使日後刊登「可交換」物品，也須依正式開放公告辦理。目前不提供預約或付款。</p>
+  </section>
+
+  <section class="pass-section concept" id="理念" aria-labelledby="concept-title">
+    <div><p class="eyebrow">02 / SMALL ACTS, SHARED LOVE</p><h2 id="concept-title">從整理一件物品，<br />開始下一次循環。</h2><p>我們希望讓仍可使用的書籍與衣物找到新的使用者，並探索每件 10 元的公益交換機制，支持國際志工團隊。以下是規劃中的參與流程，尚未正式開放。</p><button class="button prepare-button" type="button" disabled>提供物品（籌備中）</button></div>
+    <ol class="steps">
+      <li><strong>提供物品</strong><p>正式開放後，依公告確認可接受的物品類別與收件條件，再整理想分享的物品。收件地點、時間與負責單位待確認，目前請勿送件。</p></li>
+      <li><strong>整理確認</strong><p>規劃逐件核對數量、清潔狀況與缺損，確認可使用後再刊登。檢查標準、保管方式及執行人員仍在籌備中。</p></li>
+      <li><strong>公益交換</strong><p>待交換規則、公益用途與款項管理方式確認並公告後，再開放參與。10 元是規劃金額，不代表已可付款、領取或捐款。</p></li>
+    </ol>
+  </section>
+
+  <section class="pass-section" aria-labelledby="transparency-title">
+    <p class="eyebrow">03 / OPEN & TRANSPARENT</p><h2 id="transparency-title">每一份心意，都需要清楚的交代。</h2>
+    <p class="transparency-intro muted">以下列出尚待確認的事項，不是合作承諾、募款公告或已發生的收支紀錄。公益資訊未確認前，不開放收款。</p>
+    <dl class="transparency-grid">
+      <div><dt>物品與執行單位</dt><dd>目前沒有已確認庫存。合作單位、收件條件、整理責任、交換地點與開放日期均待確認，不預設由圖書館承辦。</dd></div>
+      <div><dt>公益用途與款項管理</dt><dd>支持國際志工團隊是規劃方向；受支持團隊、實際金額、收款主體、交付方式及相關規範均未確認。目前沒有支付或捐款入口。</dd></div>
+      <div><dt>收支公開與隱私</dt><dd>目前沒有已確認可公開的收支紀錄。金額、用途、憑證與公告頻率待確認後公布；本頁不收集姓名、學號、電話或其他個人資料。</dd></div>
+    </dl>
+  </section>
+</div>
+
+<script>
+  import { matchesItem } from '../data/pass-it-on';
+  const guide = document.querySelector<HTMLElement>('[data-pass-items]');
+  if (guide) {
+    const form = guide.querySelector<HTMLFormElement>('form')!;
+    const keyword = form.querySelector<HTMLInputElement>('[name="keyword"]')!;
+    const category = form.querySelector<HTMLSelectElement>('[name="category"]')!;
+    const cards = [...guide.querySelectorAll<HTMLElement>('[data-item]')];
+    const update = () => {
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden = !matchesItem(card.dataset.search ?? '', card.dataset.category ?? '', { keyword: keyword.value, category: category.value });
+        if (!card.hidden) visible++;
+      }
+      guide.querySelector<HTMLElement>('[data-item-count]')!.textContent = `共 ${visible} 件已確認物品`;
+      guide.querySelector<HTMLElement>('[data-item-empty]')!.hidden = visible > 0;
+      const filtered = !!(keyword.value.trim() || category.value || cards.length);
+      guide.querySelector<HTMLElement>('[data-empty-title]')!.textContent = filtered ? '沒有符合條件的物品。' : '目前沒有已確認的物品。';
+      guide.querySelector<HTMLElement>('[data-empty-description]')!.textContent = filtered ? '試試其他關鍵字或分類，或按「清除條件」查看全部；目前尚未開放交換。' : '二手書與衣物的收件、品況確認及交換規則仍在籌備中；確認資訊後才會刊登。';
+    };
+    form.addEventListener('submit', event => event.preventDefault());
+    keyword.addEventListener('input', update);
+    category.addEventListener('change', update);
+    form.addEventListener('reset', () => { keyword.value = ''; category.value = ''; update(); });
+    form.hidden = false;
+    update();
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .item-filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 16px; align-items: end; }
+  .item-filters label { display: grid; gap: 8px; min-width: 0; font-weight: 700; }
+  .item-filters input, .item-filters select { width: 100%; min-width: 0; min-height: 48px; padding: 12px; border: 1px solid var(--color-ink); border-radius: 5px; background: var(--field-surface); color: var(--color-ink); font: inherit; }
+  .item-filters button { background: transparent; }
+  .results { margin-block: 24px; color: var(--color-muted); }
+  .prepare-button { margin-top: 24px; }
+  button:disabled { cursor: not-allowed; color: var(--color-muted); background: var(--soft-surface); transform: none; box-shadow: none; }
+  .item-card { min-width: 0; overflow-wrap: anywhere; }
+  .item-copy dl { margin-block: 20px; }
+  .item-copy dd + dt { margin-top: 12px; }
+  .item-copy button { margin-top: 20px; }
+  @media (max-width: 640px) { .item-filters { grid-template-columns: 1fr; } }
+  .pass-it-on { padding-top: 32px; }
+  .pass-hero { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 48px; padding-block: 38px 48px; }
+  h1 span { display: block; font-size: .4em; letter-spacing: .12em; margin-top: 12px; }
+  .slogan { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 750; margin-block: 26px 14px; }
+  .muted { color: var(--color-muted); }
+  .pass-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 26px; }
+  .price-note { background: var(--color-lime); border: 1px solid var(--color-ink); border-radius: 16px; padding: 32px; box-shadow: 6px 6px 0 var(--color-ink); }
+  .price-note > p:first-of-type { margin-top: 24px; }
+  .price-note > strong { display: block; font-size: clamp(5rem, 9vw, 8rem); letter-spacing: -.07em; line-height: 1.2; }
+  .price-note small { font-size: .24em; letter-spacing: 0; margin-right: 12px; }
+  .note-label { display: block; border-top: 1px solid #899958; margin-top: 24px; padding-top: 16px; font-weight: 700; }
+  .demo-notice { padding: 20px 24px; border: 1px solid var(--color-line); border-left: 4px solid var(--color-accent); border-radius: 6px; background: var(--notice-surface); font-size: .9rem; }
+  .pass-section { padding-block: 56px; }
+  .category-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .category-nav a { border: 1px solid var(--color-ink); border-radius: 30px; padding: 10px 22px; font-weight: 700; }
+  .category-nav a:hover { background: var(--color-lime); }
+  .category + .category { margin-top: 42px; }
+  .category-heading { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; margin-bottom: 18px; }
+  .category-heading h3 { font-size: 1.5rem; }
+  .item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .item-card { border: 1px solid var(--color-line); border-radius: 12px; overflow: hidden; background: var(--field-surface); }
+  .item-art { min-height: 190px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .books { background: #dce5f1; } .clothes { background: var(--color-purple); }
+  .art-label, .art-number { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .1em; }
+  .item-symbol { font-size: 4.2rem; line-height: 1.3; }
+  .item-copy { padding: 22px; }
+  .demo-label { font-size: .72rem; border: 1px solid var(--color-line); border-radius: 4px; padding: 3px 7px; }
+  .item-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-block: 16px 8px; }
+  h4 { margin: 0; font-size: 1.12rem; line-height: 1.5; }
+  .item-heading strong { white-space: nowrap; color: var(--accent-text); }
+  .item-copy .muted, .story, .pickup { font-size: .85rem; }
+  .story { margin-block: 18px; }
+  .pickup { padding-top: 14px; border-top: 1px solid var(--color-line); }
+  .concept { border-block: 1px solid var(--color-line); display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .concept h2 + p { margin-top: 24px; }
+  .steps { margin: 0; padding-left: 26px; }
+  .steps li { padding: 0 0 24px 10px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::marker { color: var(--accent-text); font-weight: 800; }
+  .steps strong { font-size: 1.15rem; } .steps p { margin-top: 6px; color: var(--color-muted); }
+  .transparency-intro { margin-top: 18px; }
+  .transparency-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 28px 0 0; }
+  .transparency-grid div { padding: 24px; border: 1px solid var(--color-line); border-radius: 10px; }
+  dt { font-weight: 800; margin-bottom: 12px; } dd { margin: 0; font-size: .9rem; color: var(--color-muted); }
+  @media (max-width: 960px) { .pass-hero { gap: 28px; } .price-note { padding: 24px; } .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .concept { gap: 32px; } }
+  @media (max-width: 640px) { .pass-hero, .concept, .item-grid, .transparency-grid { grid-template-columns: 1fr; } .pass-hero { padding-top: 24px; gap: 32px; } .pass-section { padding-block: 38px; } .price-note { margin-right: 6px; } .item-art { min-height: 160px; } }
+</style>

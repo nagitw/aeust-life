@@ -1,0 +1,14 @@
+﻿services:
+  ticket-bot:
+    build: .
+    container_name: aeust-ticket-bot
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      TICKET_DB_PATH: /app/data/tickets.sqlite
+    volumes:
+      - ./data:/app/data
+    security_opt:
+      - no-new-privileges:true

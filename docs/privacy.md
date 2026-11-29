@@ -18,3 +18,15 @@
 - 更新網站回饋頁的公開隱私說明，完成後才開放一般學生送出。
 
 本文件是開發期行為與待辦紀錄，不宣稱已完成正式服務的法律／隱私審查。
+
+## Pilot governance draft — awaiting school decisions
+
+Data inventory: feedback UUID or challenge-v1 SHA-256 identifier, category, free text and UTC creation time in D1; IP is used transiently for coarse limits, not stored by application. Turnstile processes challenge/connection signals at Cloudflare; Discord processes ticket conversations under its own service policies. Bot SQLite stores operational IDs/states/claims/audit metadata; optional WebStore is not wired to production. Platform logs/backups have separate retention and access boundaries.
+
+Account deletion: website accounts do not currently exist. For mistaken feedback personal data, an appointed private contact must assess and delete the minimum matching records and backup lifecycle, with identity verification that does not require publishing sensitive content. Do not promise individual retrieval without an established secure request mechanism. Bot ticket closure deletes the Discord channel but does not automatically delete all platform/account metadata.
+
+School must approve controller/operator identity, purpose/legal basis and required notice, contact, exact retention for each store/log/backup, deletion executor, minors/process requirements, incident ownership and moderation appeals. Until these decisions and public notice are approved, do not open unrestricted real-student collection. Proposed durations in older notes are suggestions, not adopted policy.
+
+Terms draft for school review: pilot information can be incomplete; verified sources and marked demos must be distinguished; do not submit credentials/personal data, harassment, unlawful content or impersonation; appointed moderators need a documented review/appeal process; third-party Discord/Cloudflare use must be disclosed. Ownership, formal operating responsibility and enforceable final terms remain undecided. This draft is not legal advice or an ISO certification/compliance claim.
+
+Legal reference checked 2026-11-30: [Taiwan Personal Data Protection Act](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=I0050021), particularly collection notice and correction/deletion obligations. School counsel must check applicable effective provisions and institutional roles; this engineering draft does not establish legal compliance.

@@ -1,0 +1,102 @@
+---
+const categories = [
+  { id: 'shopping', name: '生活用品揪團買', purpose: '團購省錢' },
+  { id: 'riding', name: '騎車到處晃晃', purpose: '出遊交友' },
+  { id: 'competition', name: '打比賽揪團', purpose: '跨系組隊參賽' },
+];
+// Existing V1 fixtures only; V2 adds no recruitment records or personal contacts.
+// `time` is illustrative prose, not a date. Never parse it into a deadline/status.
+const activities = [
+  { id: 'demo-shopping', category: 'shopping', title: '宿舍日用品，一起湊一箱', description: '衛生紙、洗衣精一起買，先聊需求與預算，再比較單價。', time: '示範週三 12:10–12:40（非實際日期）', place: '校內餐廳公共座位區（示意）', people: 3, capacity: 6, detail: '不限科系，適合想分攤整箱日用品的同學。示範流程：整理品項、確認規格與分攤方式，再由參與者確認是否購買。', join: '未來開放後，可提出想買的品項與數量，等待發起人確認；目前不收單、不收款。' },
+  { id: 'demo-riding', category: 'riding', title: '週末河岸慢騎，認識新朋友', description: '找同系或不同系的夥伴，一起騎機車兜風、停下來聊天。', time: '示範週六 15:00–17:00（非實際日期）', place: '校門口公共區域集合，河岸周邊出遊（示意）', people: 4, capacity: 8, detail: '示範路線與停靠點尚未確認，雨天取消。參與者須持有效駕照、自備合法車輛並戴安全帽，遵守交通規則，不競速。', join: '未來開放後，可確認路線與集合時間再申請加入；目前沒有實際集合，請勿依示範時間前往。' },
+  { id: 'demo-competition', category: 'competition', title: '跨系創意提案，找隊友一起打比賽', description: '設計、簡報、程式或企劃，各自帶一個專長，也歡迎一起學。', time: '示範週五 16:00–17:00（非實際日期）', place: '圖書館討論空間（示意，未預約）', people: 2, capacity: 5, detail: '先交流興趣、討論分工與每週可投入時間，再共同挑選合適賽事。尚未對應任何真實比賽，資格與截止日期須以未來賽事公告為準。', join: '未來開放後，可介紹想負責的工作與可投入時間，由發起人確認隊伍；目前不受理組隊或賽事報名。' },
+];
+---
+<section class="shell page-intro">
+  <a class="breadcrumb" href={`${import.meta.env.BASE_URL}explore/`}>← 回到探索</a>
+  <p class="eyebrow">03 / BETTER TOGETHER｜揪團 · V2</p>
+  <h1>大學還一個人上下課嗎？來這裡揪團認識同系or不同系的朋友</h1>
+  <p class="intro-description">揪一揪，買東西比較便宜XD</p>
+  <aside class="demo-notice"><strong>示範資料 · 非真實招募</strong><p>所有活動、時間、地點與人數皆為示範。本站尚未開放發起、加入、報名或交易，也不會保留名額或收取款項。</p></aside>
+</section>
+<section class="shell section compact" data-hangouts aria-labelledby="hangouts-title">
+  <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT CREW</p><h2 id="hangouts-title">從一件想一起做的事開始。</h2></div><button class="button" type="button" disabled>發起揪團（尚未開放）</button></div>
+  <form class="filters" aria-label="搜尋與篩選揪團" hidden>
+    <label>揪團名稱或關鍵字<input type="search" name="keyword" placeholder="搜尋名稱、內容或地點" autocomplete="off" aria-describedby="hangouts-search-help" /></label>
+    <label>揪團分類<select name="category"><option value="">全部分類（{activities.length}）</option>{categories.map(category => <option value={category.id}>{category.name}（{activities.filter(activity => activity.category === category.id).length}）：{category.purpose}</option>)}</select></label>
+    <button class="button" type="reset">清除條件</button>
+  </form>
+  <p class="small-note" id="hangouts-search-help">名稱與關鍵字可搭配分類一起找；用空格分隔多個關鍵字時，會顯示同時符合的揪團。</p>
+  <p class="small-note">目前僅有示範資料，尚無已確認的截止日期與參與方式，因此不顯示招募狀態或按截止日期排序。</p>
+  <noscript><p>目前顯示全部示範揪團；啟用 JavaScript 即可搜尋與篩選，活動詳情仍可展開。</p></noscript>
+  <p class="results" role="status" aria-live="polite" aria-atomic="true" data-count>共 {activities.length} 筆示範揪團</p>
+  <div class="hangout-grid">{activities.map(activity => {
+    const category = categories.find(category => category.id === activity.category) ?? { name: '分類待確認', purpose: '' };
+    return <article class="hangout-card" data-activity data-category={activity.category} data-search={[category.name, category.purpose, activity.title, activity.description, activity.time, activity.place, activity.detail, activity.join].join(' ')}>
+      <span class="category-label">{category.name}{category.purpose && ` · ${category.purpose}`}</span>
+      <p class="demo-label">示範活動 · 非真實招募</p>
+      <h3>{activity.title.trim() || '揪團名稱待確認'}</h3><p>{activity.description.trim() || '揪團簡介待補充，請待資訊確認後再評估參與。'}</p>
+      <dl class="participation-info"><div><dt>截止日期</dt><dd data-deadline>待確認；示範時間不是實際截止日期。</dd></div><div><dt>參與方式</dt><dd data-participation>尚未開放，暫無已確認可公開的參與管道。</dd></div></dl>
+      <dl><div><dt>時間（示範）</dt><dd>{activity.time}</dd></div><div><dt>地點（示範）</dt><dd>{activity.place}</dd></div><div><dt>人數／名額（示範）</dt><dd>{activity.people} / {activity.capacity} 人 · 剩餘 {activity.capacity - activity.people} 名（非即時名額）</dd></div></dl>
+      <details><summary>示範詳情與參與流程<span class="sr-only">：{activity.title}</span></summary><h4>一起做什麼？</h4><p>{activity.detail}</p><h4>示範參與流程（未開放）</h4><p>{activity.join}</p></details>
+      <button class="button join" type="button" disabled aria-label={`加入揪團（尚未開放）：${activity.title}`}>加入揪團（尚未開放）</button>
+    </article>;
+  })}</div>
+  <div class="empty-state" data-empty hidden><h3>沒有符合條件的揪團。</h3><p>試試其他關鍵字、切換分類，或按「清除條件」查看全部示範活動。</p></div>
+  <aside class="safety-note"><h2>一起出門，也要一起顧好安全。</h2><p>未來參與活動請選公開場所見面，先確認活動內容與費用，不公開私人聯絡資訊。發起與加入功能將待社群規範、檢舉與處理流程就緒後開放。</p></aside>
+</section>
+<script>
+  const guide = document.querySelector<HTMLElement>('[data-hangouts]');
+  if (guide) {
+    const form = guide.querySelector<HTMLFormElement>('form')!;
+    const keyword = form.querySelector<HTMLInputElement>('[name="keyword"]')!;
+    const category = form.querySelector<HTMLSelectElement>('[name="category"]')!;
+    const cards = [...guide.querySelectorAll<HTMLElement>('[data-activity]')];
+    const count = guide.querySelector<HTMLElement>('[data-count]')!;
+    const empty = guide.querySelector<HTMLElement>('[data-empty]')!;
+    const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase();
+    const update = () => {
+      const terms = normalize(keyword.value).trim().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      cards.forEach(card => {
+        const text = normalize(card.dataset.search ?? '');
+        card.hidden = !((!category.value || category.value === card.dataset.category) && terms.every(term => text.includes(term)));
+        if (!card.hidden) visible++;
+      });
+      count.textContent = `共 ${visible} 筆示範揪團`;
+      empty.hidden = visible !== 0;
+    };
+    form.addEventListener('submit', event => event.preventDefault());
+    keyword.addEventListener('input', update);
+    category.addEventListener('change', update);
+    form.addEventListener('reset', () => { keyword.value = ''; category.value = ''; update(); });
+    form.hidden = false;
+    update();
+  }
+</script>
+<style>
+  [hidden] { display: none !important; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3.6rem); overflow-wrap: anywhere; }
+  .demo-notice { color: var(--graphic-ink); margin-top: 28px; padding: 24px; background: var(--color-purple); border: 1px solid var(--color-ink); border-radius: 10px; }
+  .demo-notice p { margin-top: 8px; }
+  .filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) auto; align-items: end; gap: 16px; }
+  label { display: grid; gap: 8px; min-width: 0; font-weight: 700; }
+  input, select { width: 100%; min-width: 0; min-height: 48px; border: 1px solid var(--color-ink); border-radius: 5px; padding: 12px; background: var(--field-surface); color: var(--color-ink); font: inherit; }
+  .results { margin-block: 24px 18px; color: var(--color-muted); }
+  .hangout-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .hangout-card { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1.5px solid var(--color-ink); border-radius: 8px; background: var(--surface); overflow-wrap: anywhere; }
+  .category-label { align-self: start; font-size: .75rem; padding: 4px 10px; border-radius: 20px; background: var(--color-purple); }
+  .demo-label { font-size: .75rem; color: var(--color-muted); margin-top: 16px; }
+  h3 { font-size: 1.4rem; margin-block: 12px 18px; }
+  dl { margin-block: 24px; font-size: .9rem; }
+  dl div + div { margin-top: 14px; }
+  .participation-info { padding-bottom: 20px; margin-bottom: 0; border-bottom: 1px solid var(--color-line); }
+  dt { font-weight: 700; } dd { margin: 4px 0 0; color: var(--color-muted); }
+  details { border-top: 1px solid var(--color-line); padding-block: 16px; }
+  summary { cursor: pointer; font-weight: 700; }
+  h4 { margin-block: 18px 8px; } details p { font-size: .9rem; }
+  .join { margin-top: auto; }
+  button:disabled { cursor: not-allowed; background: var(--soft-surface); color: var(--color-muted); box-shadow: none; transform: none; }
+  @media (max-width: 960px) { .hangout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filters { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hangout-grid, .filters { grid-template-columns: 1fr; } .section-heading button { margin-top: 20px; } }
+</style>

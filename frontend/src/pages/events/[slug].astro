@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { events, departments, eventPresentation, campusToday } from '../../data/events';
+export function getStaticPaths() {
+  return events.map(event => ({ params: { slug: event.slug }, props: { event } }));
+}
+const { event } = Astro.props;
+const presentation = eventPresentation(event, campusToday());
+const department = departments.find(item => item.id === event.organizer.departmentId);
+---
+<Layout title={event.name} description={event.description}>
+  <section class="shell page-intro">
+    <a class="breadcrumb" href={`${import.meta.env.BASE_URL}events/`}>← 回到活動中心</a>
+    <p class="eyebrow">GO EXPERIENCE / {event.type}</p>
+    <h1>{event.name}</h1>
+    <p class="intro-description">{event.organizer.category}{department && ` · ${department.name}`}</p>
+    <span class="status-pill active">{event.registration}</span>
+  </section>
+  <section class="shell section compact" aria-labelledby="event-detail-title">
+    <h2 id="event-detail-title">活動資訊</h2>
+    <dl><dt>日期</dt><dd><time datetime={event.date}>{event.date}</time></dd><dt>地點</dt><dd>{event.location}</dd><dt>主辦</dt><dd>{event.organizer.name}</dd><dt>報名狀態</dt><dd>{event.registration}</dd></dl>
+    {presentation.sourceUrl && <p><a class="text-link" href={presentation.sourceUrl} target="_blank" rel="noopener noreferrer">活動資訊來源 ↗</a></p>}
+    <h2>活動介紹</h2><p class="description">{event.description}</p>
+  </section>
+</Layout>
+<style>
+  section { overflow-wrap: anywhere; }
+  h2 { font-size: 1.5rem; }
+  dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 24px; margin-block: 24px 40px; }
+  dt { font-weight: 700; } dd { margin: 0; }
+  .description { white-space: pre-wrap; margin-top: 20px; }
+</style>

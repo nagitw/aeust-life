@@ -10,6 +10,36 @@ export function setupFeedbackForm() {
   const button = document.querySelector<HTMLButtonElement>('#feedback-submit');
   if (!form || !content || !count || !status || !button) return;
   let pending = false;
+  let challengeToken = '';
+  let widgetId: string | undefined;
+  type ChallengeApi = { render: (container: string, options: Record<string, unknown>) => string; reset: (id: string) => void };
+  const sitekey = form.dataset.turnstileSitekey;
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  let challengeReady = !sitekey && local;
+  const updateSubmit = () => { button.disabled = pending || !challengeReady; };
+  const unavailable = () => {
+    challengeReady = false; challengeToken = ''; updateSubmit();
+    status.textContent = '安全驗證尚未完成或已過期，請重新驗證。你的內容已保留。';
+    status.className = 'form-status error';
+  };
+  if (sitekey) {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true; script.defer = true;
+    script.addEventListener('error', unavailable);
+    script.addEventListener('load', () => {
+      try {
+        const api = (window as Window & { turnstile?: ChallengeApi }).turnstile;
+        if (!api) { unavailable(); return; }
+        widgetId = api.render('#feedback-challenge', {
+          sitekey, action: 'feedback', size: 'flexible', theme: 'auto',
+          callback: (token: string) => { challengeToken = token; challengeReady = true; updateSubmit(); },
+          'expired-callback': unavailable, 'error-callback': unavailable,
+        });
+      } catch { unavailable(); }
+    });
+    document.head.append(script);
+  } else if (!local) { unavailable(); }
   function updateCount() {
     if (count && content) count.textContent = `${[...content.value.trim()].length} / 2000 字`;
   }
@@ -20,6 +50,7 @@ export function setupFeedbackForm() {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending) return;
+    if (!challengeReady) { unavailable(); return; }
     const fields = new FormData(form);
     const input = { type: fields.get('type'), content: fields.get('content'), website: fields.get('website') };
     const validation = validateFeedback(input);
@@ -40,14 +71,19 @@ export function setupFeedbackForm() {
     status.className = 'form-status';
     status.textContent = '正在確認儲存結果⋯';
     try {
-      const result = await submitFeedback(validation.value as FeedbackInput);
+      const result = await submitFeedback(validation.value as FeedbackInput, fetch, challengeToken);
       status.textContent = result.message;
       status.className = result.ok ? 'form-status success' : 'form-status error';
       if (result.ok) { form.reset(); updateCount(); }
       status.focus();
     } finally {
       pending = false;
-      button.disabled = false;
+      if (sitekey) {
+        challengeReady = false; challengeToken = '';
+        try { if (widgetId !== undefined) (window as Window & { turnstile?: ChallengeApi }).turnstile?.reset(widgetId); }
+        catch { unavailable(); }
+      }
+      updateSubmit();
       button.textContent = '送出我的想法 ↗';
       content.readOnly = false;
       form.querySelectorAll<HTMLInputElement>('input').forEach(input => { input.disabled = false; });
@@ -55,5 +91,5 @@ export function setupFeedbackForm() {
     }
   });
   // The HTML button starts disabled so failed/disabled JavaScript cannot submit natively.
-  button.disabled = false;
+  updateSubmit();
 }

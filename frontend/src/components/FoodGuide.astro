@@ -1,0 +1,107 @@
+---
+import { foodCategories, foodLocations, foodMapUrl, foodPaperSource, foodPendingCount, foodPendingGroups, foodReviewedAt, foodShops, foodSearchText } from '../data/food';
+---
+<section class="shell page-intro food-intro">
+  <a class="breadcrumb" href={`${import.meta.env.BASE_URL}explore/`}>← 回到探索</a>
+  <p class="eyebrow">04 / WHAT'S FOR LUNCH? · V2</p>
+  <h1>今天吃什麼？不要再站在校門口想半小時了！</h1>
+  <p class="intro-description">學長姐帶路，吃得飽、吃得好，月底還不會吃土 XD</p>
+  <div class="food-note"><span aria-hidden="true">◎</span><div><strong>AEUST Life｜亞東科大美食地圖</strong><p>從早餐到晚餐，還有飲料與甜點，找找學校附近的下一餐。先收錄能核對店名與地址的店家，其餘線索繼續確認。</p></div></div>
+</section>
+<section class="shell section compact" data-food-guide aria-labelledby="food-list-title">
+  <div class="section-heading"><div><p class="eyebrow">A LITTLE HELP FOR LUNCH</p><h2 id="food-list-title">下一餐，從這裡挑。</h2></div><p>{foodShops.length} 間店名／地址已核對<br />不代表即時營業中，出發前請確認店家公告。</p></div>
+  <form class="food-filters" aria-label="搜尋與篩選店家" hidden>
+    <label>店名或關鍵字搜尋<input type="search" name="keyword" placeholder="搜尋店名、地址或已收錄餐點" autocomplete="off" aria-describedby="food-search-help" /></label>
+    <label>餐飲類型<select name="category" aria-label="餐飲類型"><option value="">全部類型（{foodShops.length}）</option>{foodCategories.map(category => <option value={category}>{category}（{foodShops.filter(shop => shop.category === category).length}）</option>)}</select></label>
+    <label>位置<select name="location" aria-label="位置"><option value="">全部位置（{foodShops.length}）</option>{foodLocations.map(location => <option value={location}>{location}（{foodShops.filter(shop => shop.location === location).length}）</option>)}</select></label>
+    <button class="button" type="reset">清除條件</button>
+  </form>
+  <p class="small-note" id="food-search-help">可同時使用關鍵字、類型與位置；多個關鍵字請用空格分隔。分類筆數只計入店名／地址已核對的店家。</p>
+  <p class="small-note">另有 {foodPendingCount} 筆<a class="text-link" href="#food-pending">待確認線索</a>，不列入搜尋結果或隨機選店；「已核對」不代表今日營業、價格或評價已確認。</p>
+  <div class="decide" data-decide hidden><div><h3>今天吃什麼？</h3><p>從目前篩選結果抽一間，給選擇困難的你一點靈感。</p></div><button class="button dark" type="button" data-random>幫我決定！</button><p class="recommendation" role="status" aria-live="polite" aria-atomic="true" data-recommendation>先選條件，或直接試試手氣。</p></div>
+  <noscript><p class="results">目前顯示全部店家；啟用 JavaScript 即可使用搜尋、篩選與隨機推薦。</p></noscript>
+  <p class="results" role="status" aria-live="polite" aria-atomic="true" data-count>共 {foodShops.length} 間店名／地址已核對店家</p>
+  <div class="food-grid">{foodShops.map((shop, index) => <article class="food-card" id={shop.id} data-food-card data-name={shop.name} data-category={shop.category} data-location={shop.location} data-search={foodSearchText(shop)}>
+    <div class="card-top"><span class="category-label">{shop.category}</span><span class="food-symbol" aria-hidden="true">{['◎', '◈', '✳', '↗'][index % 4]}</span></div>
+    <h3>{shop.name}</h3><span class="location-label">資料分區：{shop.location}</span>
+    <p class="address">{shop.address}</p><p class="small-note">{shop.locationNote}</p>
+    <p class="feature">{shop.feature?.trim() || '餐點特色待確認，請參考店家公告。'}</p>
+    <dl><div><dt>價格區間</dt><dd>{shop.price?.trim() || '價格待確認，請以店家公告為準。'}</dd></div><div><dt>營業資訊</dt><dd>{shop.hours?.trim() || '營業時間與公休日待確認。'}</dd></div><div><dt>資料查證狀態</dt><dd>{shop.verification}</dd></div></dl>
+    <details><summary>查證來源與紙本紀錄</summary><p>紙本原名：{shop.originalName}<br />紙本分類：{shop.originalSection}</p><p>{foodPaperSource}</p><ul>{shop.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ul><p>查證日期：<time datetime={foodReviewedAt}>{foodReviewedAt}</time></p></details>
+    <a class="text-link map-link" href={foodMapUrl(shop)} target="_blank" rel="noopener noreferrer" aria-label={`查看地圖：${shop.name}（Google Maps 搜尋）`}>查看地圖 ↗</a>
+    <p class="small-note map-note">Google Maps 搜尋連結，不是已核實的營業證明。</p>
+  </article>)}</div>
+  <div class="empty-state" data-empty hidden><h3>這個條件還沒有已確認的店家。</h3><p>試試其他店名或關鍵字、放寬分類或位置，也可以清除條件再挑一次。待確認線索不會加入選店結果。</p></div>
+  <aside class="food-sources" aria-labelledby="food-source-title"><h2 id="food-source-title">有來源，再帶你出發。</h2><p>部分資料整理自亞東科大美食地圖，店家資訊可能隨時間變動，實際營業狀態、價格與餐點請以店家公告為準。</p><p>紙本資料依使用者提供的辨識文字整理，未直接核對原圖。已確認僅指店名與地址有公開資料佐證；營業狀態、時段及分區的確認範圍另於卡片註明。未取得可靠價格資料，不顯示價格或學生評價。</p>
+    <details class="pending-list" id="food-pending"><summary>待確認資料清單 · {foodPendingCount} 筆（不列入店家卡片或推薦）</summary><p>包含 2 筆未具名項目；同名線索尚未判定是否同店，筆數不等於實際店家數。</p>{foodPendingGroups.map(group => <section><h3>{group.section}</h3><ul>{group.entries.map(entry => <li><strong>{entry.name}</strong><p>{entry.reason}</p></li>)}</ul></section>)}<p>來源：{foodPaperSource}。</p></details>
+  </aside>
+</section>
+<script>
+  import { matchesFood } from '../data/food';
+  const guide = document.querySelector<HTMLElement>('[data-food-guide]');
+  if (guide) {
+    const form = guide.querySelector<HTMLFormElement>('form')!;
+    const keyword = form.querySelector<HTMLInputElement>('[name="keyword"]')!;
+    const category = form.querySelector<HTMLSelectElement>('[name="category"]')!;
+    const location = form.querySelector<HTMLSelectElement>('[name="location"]')!;
+    const cards = [...guide.querySelectorAll<HTMLElement>('[data-food-card]')];
+    const count = guide.querySelector<HTMLElement>('[data-count]')!;
+    const empty = guide.querySelector<HTMLElement>('[data-empty]')!;
+    const result = guide.querySelector<HTMLElement>('[data-recommendation]')!;
+    const visibleCards = () => cards.filter(card => !card.hidden);
+    const update = () => {
+      cards.forEach(card => {
+        card.hidden = !matchesFood(card.dataset.search ?? '', card.dataset.category ?? '', card.dataset.location ?? '', { keyword: keyword.value, category: category.value, location: location.value });
+      });
+      const visible = visibleCards().length;
+      count.textContent = `共 ${visible} 間店名／地址已核對店家`;
+      empty.hidden = visible !== 0;
+      result.textContent = visible ? '條件已更新，按「幫我決定！」抽一間。' : '目前沒有符合條件的店家，放寬條件再試試吧！';
+    };
+    form.addEventListener('submit', event => event.preventDefault());
+    keyword.addEventListener('input', update);
+    category.addEventListener('change', update);
+    location.addEventListener('change', update);
+    form.addEventListener('reset', () => { keyword.value = ''; category.value = ''; location.value = ''; update(); });
+    guide.querySelector<HTMLButtonElement>('[data-random]')!.addEventListener('click', () => {
+      const available = visibleCards();
+      if (!available.length) { result.textContent = '目前沒有符合條件的店家，放寬條件再試試吧！'; return; }
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      if (!chosen) return;
+      const link = document.createElement('a');
+      link.href = `#${chosen.id}`;
+      link.textContent = chosen.dataset.name ?? '';
+      result.replaceChildren('這次試試：', link, '。出發前記得確認營業資訊！');
+    });
+    form.hidden = false;
+    guide.querySelector<HTMLElement>('[data-decide]')!.hidden = false;
+    update();
+  }
+</script>
+<style>
+  [hidden] { display: none !important; }
+  h1 { font-size: clamp(2.2rem, 5vw, 4rem); overflow-wrap: anywhere; }
+  .food-note { display: flex; align-items: center; gap: 24px; margin-top: 32px; padding: 24px; border: 1px solid var(--color-ink); border-radius: 10px; background: #f2db84; }
+  .food-note > span { font-size: 3.5rem; line-height: 1; } .food-note strong { font-size: 1.2rem; } .food-note p { margin-top: 8px; }
+  .food-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 16px; }
+  label { display: grid; gap: 8px; min-width: 0; font-weight: 700; }
+  input, select { width: 100%; min-width: 0; min-height: 48px; border: 1px solid var(--color-ink); border-radius: 5px; padding: 12px; background: var(--field-surface); color: var(--color-ink); font: inherit; }
+  .decide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 24px; margin-top: 24px; background: var(--color-lime); border: 1px solid var(--color-ink); border-radius: 8px; }
+  .decide h3 { margin: 0 0 8px; } .decide p { font-size: .9rem; } .recommendation { width: 100%; overflow-wrap: anywhere; } .recommendation :global(a) { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .results { margin-block: 24px 18px; color: var(--color-muted); font-size: .9rem; }
+  .food-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .food-card { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1.5px solid var(--color-ink); border-radius: 8px; background: var(--surface); overflow-wrap: anywhere; scroll-margin-top: 24px; }
+  .food-card:target { outline: 3px solid var(--focus-color); outline-offset: 4px; }
+  .category-label { font-size: .75rem; padding: 4px 10px; border-radius: 20px; background: #f2db84; }
+  .food-symbol { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-purple); font-size: 1.6rem; }
+  h3 { font-size: 1.4rem; margin-block: 22px 12px; } .location-label { font-size: .8rem; font-weight: 700; }
+  .address, .feature { margin-top: 16px; font-size: .95rem; } .small-note { color: var(--color-muted); font-size: .78rem; margin-top: 8px; }
+  dl { margin-block: 22px; font-size: .88rem; } dl div + div { margin-top: 14px; } dt { font-weight: 700; } dd { margin: 4px 0 0; color: var(--color-muted); }
+  details { font-size: .85rem; } summary { cursor: pointer; font-weight: 700; padding-block: 10px; } details p { margin-top: 10px; } details a { text-decoration: underline; text-underline-offset: 4px; } ul { padding-left: 20px; } li + li { margin-top: 10px; }
+  .map-link { margin-top: auto; padding-top: 22px; } .map-note { border-top: 1px solid var(--color-line); padding-top: 12px; }
+  .food-sources { margin-top: 48px; padding: 28px; border: 1px solid var(--color-line); border-radius: 10px; }
+  .food-sources h2 { font-size: 1.4rem; } .food-sources > p { margin-top: 16px; font-size: .9rem; color: var(--color-muted); }
+  .pending-list { margin-top: 20px; border-top: 1px solid var(--color-line); padding-top: 12px; } .pending-list h3 { font-size: 1.1rem; } .pending-list li p { margin-top: 4px; color: var(--color-muted); }
+  @media (max-width: 960px) { .food-grid, .food-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .food-grid, .food-filters { grid-template-columns: 1fr; } .food-note > span { display: none; } .food-note, .food-card, .food-sources, .decide { padding: 20px; } }
+</style>

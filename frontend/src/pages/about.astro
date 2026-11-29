@@ -2,4 +2,92 @@
 import Layout from '../layouts/Layout.astro';
 import { site } from '../config';
 ---
-<Layout title="關於 AEUST Life"><section class="shell page-intro"><p class="eyebrow">A SMALL IDEA, A SHARED CAMPUS.</p><h1>嗨，我是 Nagi。<br /><span class="orange-text">也是剛開始探索的人。</span></h1><p class="intro-description">亞東科技大學通訊工程系一年級學生，<br />也是 AEUST Life 的發起人。</p></section><section class="shell about-grid section compact"><aside class="founder-card"><div class="founder-symbol" aria-hidden="true">n<span>✳</span></div><h2>Nagi</h2><p>通訊工程系 · 大一</p><span class="mono">STUDENT / MAKER / EXPLORER</span><a class="text-link" href="https://github.com/seraphforge" rel="noopener noreferrer">GitHub 個人頁 ↗</a></aside><div class="prose"><h2>大學，應該還有很多種樣子。</h2><p>剛進大學，我想認識課堂之外的校園：有什麼活動可以參加？哪些社團值得去看看？能不能和不同系的人一起做點有趣的事？</p><p>但資訊常常散落在各種群組、社群貼文和公告裡。可能滑過就忘了，可能看到時已經結束，也可能根本不知道該從哪裡找起。</p><h2>所以，想先做一個入口。</h2><p>AEUST Life 的起點很單純：讓想參與的人，更容易找到可以參與的事。它不是學校的行政系統，也沒有要取代現有 App。我想做的是一個比較貼近學生生活、可以一起慢慢改進的地方。</p><p>不只上課、考試與學分，也想留一點空間給興趣、朋友，和那些還不知道自己會喜歡的事。</p><h2>這個地方，還在長大。</h2><p>目前是 V0.1，很多頁面還是空的。我會把完成了什麼、哪些還沒開始，都放在開發進度裡。比起假裝已經很完整，我更想先聽聽真的會使用它的人怎麼想。</p><p>如果你想提建議、修改文案、幫忙測試，或一起寫程式，都很歡迎。貢獻不一定要會寫程式；指出一個不好用的地方，也是一種參與。</p><div class="inline-callout"><p>{site.repositoryUrl ? '原始碼已開放，歡迎一起貢獻。' : '專案以 MIT 授權準備開源；Repository 尚未公開設定。現在可以先透過回饋表單分享想法。'}</p><a class="button primary" href="/aeust-life/feedback/">一起把它變好 ↗</a></div><p class="disclaimer">{site.disclaimer}</p></div></section></Layout>
+
+<Layout
+  title="關於我們"
+  description="AEUST Life 是一群亞東科技大學大一新生自主發起的校園創新計畫，透過科技、創意與實際行動改善校園生活，期待未來與學校共創智慧校園。"
+>
+  <section class="shell page-intro" aria-labelledby="about-title">
+    <p class="eyebrow">關於我們 · 學生自主發起的校園創新計畫</p>
+    <h1 id="about-title">讓大學成為一個可以<span class="orange-text">探索、試錯與創造</span>的地方。</h1>
+    <p class="intro-description about-lead">我們是一群亞東科技大學的大一新生。從每天的校園生活出發，用科技、創意與實際行動，讓值得改善的事，一步步變得更好。</p>
+  </section>
+
+  <div class="shell about-grid section compact">
+    <aside class="founder-card team-card" aria-labelledby="team-title">
+      <p class="eyebrow">學生發起 · 動手實作 · 團隊協作</p>
+      <h2 id="team-title">AEUST Life</h2>
+      <p class="team-motto">由學生發起，以科技實踐創意，與學校共創更智慧的亞東。</p>
+      <p>從發現問題到動手測試，我們在實作中學習，也在彼此合作中找到新的可能。</p>
+      <p class="team-status">目前由學生自主發起，尚未取得學校正式授權或建立正式合作關係。與學校共創，是我們對未來的期待。</p>
+    </aside>
+
+    <div class="prose about-content">
+      <section aria-labelledby="who-title">
+        <p class="eyebrow">01 · 我們是誰</p>
+        <h2 id="who-title">剛走進校園，也想參與校園的未來。</h2>
+        <p>我們是一群對校園未來充滿期待的大一新生。面對不熟悉的環境，我們願意多問一句、多觀察一點：哪些資訊不容易找到？哪些日常流程可以更順暢？除了提出問題，我們也想一起動手尋找解法。</p>
+      </section>
+
+      <section aria-labelledby="why-title">
+        <p class="eyebrow">02 · 為什麼創立 AEUST Life</p>
+        <h2 id="why-title">從真實需求出發，讓校園生活更容易連結。</h2>
+        <p>校園資訊、社團活動、生活資源與學生交流，都是大學生活的一部分。我們希望逐步整理分散的資訊，讓同學更容易找到需要的資源、參與感興趣的活動，也有地方分享經驗與提出建議。</p>
+        <p>AEUST Life 從這些具體需求開始。我們會先了解問題，再決定要做什麼，讓每一次開發都回應實際的校園生活。</p>
+      </section>
+
+      <section aria-labelledby="values-title">
+        <p class="eyebrow">03 · 我們的理念</p>
+        <h2 id="values-title">學習不只尋找答案，也練習提出新的問題。</h2>
+        <p>我們相信，大學不應只有標準答案，也應讓學生有機會探索、跨領域合作與勇於嘗試。不同專長的人一起討論、做出原型，再從測試與失敗中修正想法，都是學習的一部分。</p>
+        <p>不必等到什麼都會才開始。願意傾聽、分工合作，並對做出的成果負責，就能在一次次實作中累積能力。</p>
+      </section>
+
+      <section aria-labelledby="action-title">
+        <p class="eyebrow">04 · 我們的行動</p>
+        <h2 id="action-title">把想法做出來，再用實際使用的經驗改進。</h2>
+        <p>我們透過技術開發、需求收集、實際測試與持續改進，把學生的想法轉化為有價值的服務。每項功能都需要經過使用與檢驗，而不是上線後就結束。</p>
+        <ol class="practice-steps">
+          <li><strong>理解需求</strong><span>收集同學的建議，釐清使用情境與真正遇到的困難。</span></li>
+          <li><strong>協作開發</strong><span>將問題拆成可實作的小步驟，一起設計、開發與檢查。</span></li>
+          <li><strong>測試改進</strong><span>觀察實際使用情形，記錄問題，持續調整內容與功能。</span></li>
+        </ol>
+        <a class="text-link" href={`${import.meta.env.BASE_URL}roadmap/`}>查看目前的開發進度 <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section aria-labelledby="future-title">
+        <p class="eyebrow">05 · 與學校共創未來</p>
+        <h2 id="future-title">讓學生的創意，與學校的專業資源相遇。</h2>
+        <p>我們期待未來能與教師、行政單位及學校展開對話，結合學生對日常需求的觀察，以及學校的專業經驗與資源，一起探索更創新、更智慧的校園服務。</p>
+        <p>這是我們希望逐步實現的方向，並非已取得的合作成果。現階段 AEUST Life 仍是學生自主發起的專案，不代表學校官方立場，也不取代學校的正式資訊與行政服務。</p>
+      </section>
+
+      <section class="participate" aria-labelledby="join-title">
+        <p class="eyebrow">06 · 邀請參與</p>
+        <h2 id="join-title">你的觀察，可能就是下一個改善的起點。</h2>
+        <p>歡迎學生、教師與行政人員提出建議。無論是一項找不到的資訊、一個使用上的困難，或一個希望嘗試的點子，都能幫助我們更了解校園需要什麼。</p>
+        <p>不需要先有完整的解決方案，也不一定要會寫程式。告訴我們你遇到的情境，一起讓 AEUST Life 更實用。</p>
+        <a class="button primary" href={`${import.meta.env.BASE_URL}feedback/`}>分享你的建議 <span aria-hidden="true">↗</span></a>
+      </section>
+      <p class="disclaimer">{site.disclaimer}</p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .about-lead { max-width: 48rem; }
+  .team-card { max-width: none; }
+  .team-card h2 { margin-top: 1.25rem; }
+  .team-card .team-motto { font-size: 1.12rem; font-weight: 700; line-height: 1.9; margin-block: 1rem 1.5rem; }
+  .team-card .team-status { border-top: 1px solid var(--color-ink); padding-top: 1.25rem; margin-bottom: 0; }
+  .about-content { display: grid; gap: 2.75rem; min-width: 0; }
+  .about-content .eyebrow { color: var(--color-ink); margin-bottom: .75rem; }
+  .about-content h2 { margin-top: 0; }
+  .about-content section > p:last-child { margin-bottom: 0; }
+  .practice-steps { padding-left: 1.5rem; margin-block: 1.5rem; }
+  .practice-steps li { padding-left: .5rem; margin-bottom: 1rem; }
+  .practice-steps strong, .practice-steps span { display: block; }
+  .practice-steps span { color: var(--color-muted); }
+  .participate { border-top: 1px solid var(--color-line); padding-top: 2rem; }
+  .about-content .disclaimer { margin-bottom: 0; }
+</style>

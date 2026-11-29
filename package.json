@@ -17,6 +17,12 @@
     "dev:api:sqlite": "node scripts/local-api.ts",
     "check": "npm run check --workspace frontend && npm run check --workspace backend",
     "build": "npm run build --workspace frontend",
+    "build:selfhosted": "node scripts/build-selfhosted.mjs",
+    "test:selfhosted": "node scripts/check-selfhosted.mjs",
+    "test:selfhosted:browser": "node scripts/test-selfhosted-browser.mjs",
+    "build:pages": "npm run build --workspace frontend -- --outDir ./pages-dist/aeust-life && node scripts/prepare-pages.mjs",
+    "test:pages": "node scripts/check-pages.mjs",
+    "test:production": "node scripts/test-production.mjs",
     "build:worker": "npm run build --workspace backend",
     "test": "node --test --test-isolation=none tests/*.test.ts",
     "db:migrate": "npm run db:migrate --workspace backend",
@@ -28,6 +34,7 @@
     "test:http": "node scripts/test-http.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@types/node": "^24.0.0",
     "playwright": "^1.62.1",
     "typescript": "6.0.3"

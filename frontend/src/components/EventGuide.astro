@@ -1,0 +1,120 @@
+---
+import { events, departments, organizerCategories, eventTypes, eventPath, campusToday, compareEvents, eventPresentation } from '../data/events';
+const base = import.meta.env.BASE_URL;
+const today = campusToday();
+const orderedEvents = [...events].sort((a, b) => compareEvents(a, b, today));
+---
+<section class="shell page-intro">
+  <a class="breadcrumb" href={`${base}explore/`}>← 回到探索</a>
+  <p class="eyebrow">01 / GO EXPERIENCE <span class="version">V0.3</span></p>
+  <h1>你缺想跟你一起瘋的人嗎？</h1>
+  <p class="intro-description">迎新、宿營、茶會、晚會，找到一起創造回憶的人。</p>
+</section>
+<section class="shell section compact" data-event-guide aria-labelledby="event-list-title">
+  <div class="section-heading"><div><p class="eyebrow">MAKE MEMORIES TOGETHER</p><h2 id="event-list-title">活動中心</h2></div><p>從主辦單位與活動類型，找到下一次相聚。</p></div>
+  <form class="event-filters" aria-label="活動篩選" hidden>
+    <label class="event-search">活動名稱搜尋<input type="search" name="search" placeholder="輸入活動名稱" autocomplete="off" /></label>
+    <label>主辦單位<select name="organizer"><option value="">全部主辦</option>{organizerCategories.map(value => <option>{value}</option>)}</select></label>
+    <label data-department-label hidden>科系<select name="department" disabled aria-describedby="department-note"><option value="">全部科系</option>{departments.map(department => <option value={department.id}>{department.name}</option>)}</select><small id="department-note">{departments.length ? '僅篩選系學會活動' : '科系資料待補充'}</small></label>
+    <label>活動類型<select name="type"><option value="">全部類型</option>{eventTypes.map(value => <option>{value}</option>)}</select></label>
+    <button class="button" type="reset">清除篩選</button>
+  </form>
+  <noscript><p>目前顯示建置時的全部活動與日期狀態；啟用 JavaScript 後可搜尋、篩選並更新日期狀態。</p></noscript>
+  <p class="results" role="status" aria-live="polite" aria-atomic="true" data-event-count>共 {events.length} 場活動</p>
+  <div class="event-grid">
+    {orderedEvents.map(event => {
+      const view = eventPresentation(event, today);
+      return <article class="event-card" data-event data-name={event.name} data-date={event.date} data-registration={event.registration} data-organizer={event.organizer.category} data-department={event.organizer.departmentId ?? ''} data-type={event.type}>
+        <div class="tags"><span class="status-pill">{event.organizer.category} · {view.type}</span><span class:list={['status-pill', { active: !view.ended }]} data-event-status>{view.status}</span></div>
+        <h3><a href={eventPath(base, event.slug)}>{view.name}</a></h3>
+        <dl><dt>日期</dt><dd>{view.date ? <time datetime={view.date}>{view.dateLabel}</time> : view.dateLabel}</dd><dt>地點</dt><dd>{view.location}</dd><dt>主辦</dt><dd>{view.organizer}</dd><dt>類型</dt><dd>{view.type}</dd></dl>
+        <div class="event-actions">
+          <a class="text-link" href={eventPath(base, event.slug)}>活動詳情<span class="sr-only">：{view.name}</span> →</a>
+          {view.registrationUrl ? <a class="text-link" href={view.registrationUrl} rel="noopener noreferrer" data-event-registration>前往報名<span class="sr-only">：{view.name}</span> ↗</a> : <span class="registration-note">{view.ended ? '活動已結束' : event.registration === '報名中' ? '報名連結待確認' : '請留意主辦單位的報名公告'}</span>}
+        </div>
+      </article>;
+    })}
+  </div>
+  <div class="empty-state" data-event-empty hidden={events.length > 0}>
+    <div class="empty-symbol orange" aria-hidden="true">✳</div>
+    <h3 data-empty-title>{events.length ? '找不到符合搜尋與篩選的活動' : '還沒有已確認的活動'}</h3>
+    <p data-empty-description>{events.length ? '試試其他活動名稱、主辦單位或類型，或清除篩選查看全部活動。' : '迎新、宿營、茶會與更多相聚正在等下一個消息。確認活動資訊後才會刊登，敬請期待。'}</p>
+  </div>
+</section>
+<script>
+  import { matchesEvent, campusToday, compareEvents, eventEnded, type CampusEvent } from '../data/events';
+  const guide = document.querySelector<HTMLElement>('[data-event-guide]');
+  if (guide) {
+    const form = guide.querySelector<HTMLFormElement>('form')!;
+    const search = form.querySelector<HTMLInputElement>('[name="search"]')!;
+    const organizer = form.querySelector<HTMLSelectElement>('[name="organizer"]')!;
+    const department = form.querySelector<HTMLSelectElement>('[name="department"]')!;
+    const type = form.querySelector<HTMLSelectElement>('[name="type"]')!;
+    const departmentLabel = form.querySelector<HTMLElement>('[data-department-label]')!;
+    const cards = [...guide.querySelectorAll<HTMLElement>('[data-event]')];
+    const dated = (card: HTMLElement) => ({ date: card.dataset.date ?? '', registration: card.dataset.registration as CampusEvent['registration'] });
+    const update = () => {
+      const today = campusToday();
+      // Static hosting can outlive its build date. Re-evaluate at viewing/filtering time.
+      cards.sort((a, b) => compareEvents(dated(a), dated(b), today));
+      const grid = guide.querySelector<HTMLElement>('.event-grid')!;
+      if (cards.some((card, index) => grid.children[index] !== card)) grid.append(...cards);
+      const isDepartment = organizer.value === '系學會';
+      departmentLabel.hidden = !isDepartment;
+      department.disabled = !isDepartment;
+      if (!isDepartment) department.value = '';
+      let visible = 0;
+      for (const card of cards) {
+        const event = { name: card.dataset.name ?? '', organizer: { category: card.dataset.organizer, departmentId: card.dataset.department }, type: card.dataset.type } as Pick<CampusEvent, 'name' | 'organizer' | 'type'>;
+        card.hidden = !matchesEvent(event, { organizer: organizer.value, department: department.value, type: type.value, search: search.value });
+        const ended = eventEnded(dated(card), today);
+        const status = card.querySelector<HTMLElement>('[data-event-status]')!;
+        status.textContent = ended ? '已結束' : card.dataset.registration || '待確認';
+        status.classList.toggle('active', !ended);
+        const registration = card.querySelector<HTMLAnchorElement>('[data-event-registration]');
+        if (registration) registration.hidden = ended;
+        if (!card.hidden) visible++;
+      }
+      guide.querySelector<HTMLElement>('[data-event-count]')!.textContent = `共 ${visible} 場活動`;
+      guide.querySelector<HTMLElement>('[data-event-empty]')!.hidden = visible > 0;
+      const filtered = !!(search.value.trim() || organizer.value || type.value);
+      guide.querySelector<HTMLElement>('[data-empty-title]')!.textContent = filtered || cards.length ? '找不到符合搜尋與篩選的活動' : '還沒有已確認的活動';
+      guide.querySelector<HTMLElement>('[data-empty-description]')!.textContent = filtered || cards.length ? '試試其他活動名稱、主辦單位或類型，或清除篩選查看全部活動。' : '確認活動資訊後才會刊登，敬請期待。';
+    };
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('change', update);
+    search.addEventListener('input', update);
+    form.addEventListener('reset', () => {
+      search.value = organizer.value = department.value = type.value = '';
+      update();
+    });
+    form.hidden = false;
+    update();
+    window.addEventListener('pageshow', update);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+  }
+</script>
+<style>
+  [hidden] { display: none !important; }
+  .event-filters, .event-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .event-filters { align-items: end; }
+  label { display: grid; gap: 8px; min-width: 0; font-weight: 700; }
+  .event-filters input, .event-filters select, .event-filters button { box-sizing: border-box; width: 100%; min-width: 0; min-height: 50px; padding: 12px; border: 1px solid var(--color-ink); border-radius: 5px; color: var(--color-ink); font-size: 1rem; line-height: 24px; }
+  input, select { background: var(--field-surface); font-family: inherit; font-weight: inherit; }
+  .event-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .registration-note { color: var(--color-muted); font-size: .85rem; }
+  small, .results { color: var(--color-muted); font-size: .85rem; }
+  .results { margin-block: 24px; }
+  button { cursor: pointer; background: transparent; }
+  .event-card { min-width: 0; padding: 24px; border: 1.5px solid var(--color-ink); border-radius: 8px; background: var(--surface); overflow-wrap: anywhere; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  h3 { font-size: 1.4rem; margin-block: 20px; }
+  dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin-bottom: 24px; }
+  dt { font-weight: 700; } dd { margin: 0; }
+  @media (min-width: 700px) {
+    .event-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .event-filters .event-search { grid-column: 1 / -1; }
+    .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) { .event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

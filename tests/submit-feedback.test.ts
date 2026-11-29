@@ -34,3 +34,14 @@ test('slow request is aborted after 12 seconds and never reported as successful'
   assert.equal(aborted, true);
   t.mock.timers.reset();
 });
+
+test('sends challenge in a header without adding it to stored feedback fields', async () => {
+  let seen = false;
+  const result = await submitFeedback(input, async (_url, options) => {
+    seen = true;
+    assert.equal(new Headers(options?.headers).get('X-Turnstile-Token'), 'synthetic-proof');
+    assert.equal(String(options?.body).includes('synthetic-proof'), false);
+    return Response.json({ ok: true }, { status: 201 });
+  }, 'synthetic-proof');
+  assert.equal(seen, true); assert.equal(result.ok, true);
+});

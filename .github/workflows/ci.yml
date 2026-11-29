@@ -23,6 +23,33 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:build
-      - run: npm run setup:cloudflare
+      - run: npm run build:pages
+      - run: npm run test:pages
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:production
+      - run: node scripts/test-clubs.mjs
+      - run: node scripts/test-events.mjs
+      - run: node scripts/test-food.mjs
+      - run: node scripts/test-hangouts.mjs
+      - run: node scripts/test-pass-it-on.mjs
+      - run: node scripts/capture-release-ui.mjs frontend/pages-dist/aeust-life ci-light
+        env:
+          VISUAL_A11Y: '1'
+      - run: node scripts/capture-release-ui.mjs frontend/pages-dist/aeust-life ci-dark
+        env:
+          VISUAL_A11Y: '1'
+          VISUAL_COLOR_SCHEME: dark
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pilot-ui-evidence
+          path: .local/release-ui/
+          retention-days: 14
+          include-hidden-files: true
+      - run: npm ci --prefix ticket-bot --ignore-scripts
+      - run: npm --prefix ticket-bot run check
+      - run: npm --prefix ticket-bot run build
+      - run: npm --prefix ticket-bot test
+      - run: npm ci --prefix backend/tooling
       - run: npm run build:worker
       - run: npm run test:d1

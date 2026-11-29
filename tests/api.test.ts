@@ -157,10 +157,10 @@ test('streamed oversize bodies are cancelled and invalid UTF-8 is rejected', asy
   } finally { sqlite.close(); }
 });
 
-test('valid production request with edge IP succeeds', async () => {
+test('production rejects an edge request when Turnstile is not configured', async () => {
   const { env, sqlite } = setup();
   try {
     env.ENVIRONMENT = 'production';
-    assert.equal((await worker.fetch(request(good, { 'CF-Connecting-IP': '192.0.2.10' }), env)).status, 201);
+    assert.equal((await worker.fetch(request(good, { 'CF-Connecting-IP': '192.0.2.10' }), env)).status, 503);
   } finally { sqlite.close(); }
 });

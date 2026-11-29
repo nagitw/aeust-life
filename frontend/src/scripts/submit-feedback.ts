@@ -1,7 +1,7 @@
 import type { FeedbackInput } from '../../../shared/feedback.ts';
 import { validateFeedback } from '../../../shared/feedback.ts';
 export type SubmitResult = { ok: boolean; message: string };
-export async function submitFeedback(input: FeedbackInput, fetcher: typeof fetch = fetch): Promise<SubmitResult> {
+export async function submitFeedback(input: FeedbackInput, fetcher: typeof fetch = fetch, challengeToken = ''): Promise<SubmitResult> {
   const validation = validateFeedback(input);
   if (!validation.ok) return { ok: false, message: validation.message };
   const controller = new AbortController();
@@ -9,11 +9,12 @@ export async function submitFeedback(input: FeedbackInput, fetcher: typeof fetch
   try {
     const response = await fetcher('/api/feedback', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(challengeToken ? { 'X-Turnstile-Token': challengeToken } : {}) },
       credentials: 'omit',
       body: JSON.stringify(validation.value),
       signal: controller.signal,
     });
+    if (response.status === 403 || response.status === 409) return { ok: false, message: '安全驗證未完成或已使用，請重新驗證後再試。你的內容還在。' };
     if (response.status === 429) return { ok: false, message: '送得有點快，請至少等一分鐘後再試。你的內容還在。' };
     if (response.status === 400 || response.status === 413) return { ok: false, message: '請確認內容為 10–2000 字，且沒有不支援的字元。' };
     if (response.status !== 201) return { ok: false, message: '目前無法確認回饋已儲存。你的內容已保留，請稍後再試。' };

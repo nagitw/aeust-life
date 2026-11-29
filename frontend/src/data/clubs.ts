@@ -6,6 +6,31 @@ export const clubsReviewedAt = '2026-10-23';
 export const clubsIndexUrl = 'https://sad.aeust.edu.tw/p/412-1073-4864.php';
 export const clubCategories = ['系學會', '運動性', '服務性', '技術性', '其他社團'] as const;
 export type ClubCategory = typeof clubCategories[number];
+/** Only add public contact pages after checking an explicit source; never infer accounts. */
+export interface ClubContact {
+  label: string;
+  url: string;
+  sourceUrl: string;
+  verifiedAt: string;
+}
+export function confirmedClubContacts(contacts: readonly ClubContact[] | undefined): ClubContact[] {
+  const safeUrl = (value: string) => {
+    try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password; }
+    catch { return false; }
+  };
+  return (contacts ?? []).filter(contact => {
+    const date = new Date(`${contact.verifiedAt}T00:00:00Z`);
+    return contact.label.trim() && safeUrl(contact.url) && safeUrl(contact.sourceUrl)
+      && /^\d{4}-\d{2}-\d{2}$/.test(contact.verifiedAt) && Number.isFinite(date.getTime())
+      && date.toISOString().slice(0, 10) === contact.verifiedAt;
+  });
+}
+export function matchesClub(text: string, category: string, filters: { keyword: string; category: string }): boolean {
+  const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase('zh-TW');
+  const terms = normalize(filters.keyword).trim().split(/\s+/).filter(Boolean);
+  const searchable = normalize(text);
+  return (!filters.category || category === filters.category) && terms.every(term => searchable.includes(term));
+}
 export interface Club {
   name: string;
   category: string;
@@ -16,6 +41,7 @@ export interface Club {
   categorySourceUrl: string;
   verificationNotes: string[];
   featureSource: 'official' | 'project' | 'pending';
+  contacts?: readonly ClubContact[];
 }
 export const clubs: Club[] = [
   {

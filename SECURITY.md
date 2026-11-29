@@ -30,3 +30,8 @@
 6. 未來若增加管理後台，必須先有真正的身分驗證、角色權限、稽核與 CSRF 防護；不能把隱藏網址當權限。
 
 不承諾未設置的漏洞賞金或回應 SLA。修復結果與受影響版本應在私人協調後公開。
+
+## Pilot security status
+Nonlocal feedback now requires Turnstile Siteverify (hostname/action/time checks) and a unique challenge fingerprint primary key. Unit tests deliberately simulate upstream responses; no live challenge, TLS or production authorization acceptance is implied. Local challenge bypass is restricted to ENVIRONMENT=local plus a loopback request hostname. Raw challenge tokens are not stored/logged. Fingerprints use a versioned namespace and persist under the approved feedback retention policy (still pending).
+
+Website authentication/admin/MFA are missing pending scope/identity decision; do not infer them from Discord roles. Production must use least-privilege bindings, distinct staging/prod secrets and platform-admin MFA verified by the operator. Do not report zero High/Critical until the dependency/source audit is complete. Refer to docs/security/PQC-READINESS.md and ACCEPTANCE.md for evidence limits.

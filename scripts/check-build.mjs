@@ -1,6 +1,6 @@
 
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const directory = new URL('../frontend/dist/', import.meta.url);
@@ -15,6 +15,7 @@ const routes = [
   'hangouts',
   'food',
   'marketplace',
+  'housing',
   'roadmap',
   'about',
   'feedback',
@@ -50,9 +51,13 @@ function localFileExists(link) {
   });
 }
 
-for (const route of routes) {
+assert.ok(existsSync(new URL('404.html', directory)), 'Missing 404 page');
+for (const route of routes) assert.ok(existsSync(new URL(route ? `${route}/index.html` : 'index.html', directory)), `Missing route ${route}`);
+const pages = readdirSync(directory, { recursive: true }).filter(file => file.endsWith('.html'));
+for (const filename of pages) {
+  const route = filename.replaceAll('\\', '/').replace(/\/index\.html$/, '');
   const page = new URL(
-    route ? `${route}/index.html` : 'index.html',
+    filename.replaceAll('\\', '/'),
     directory
   );
 
@@ -66,6 +71,7 @@ for (const route of routes) {
   assert.match(html, /lang="zh-Hant-TW"/);
   assert.match(html, /<h1(?:\s|>)/);
   assert.match(html, /id="main"/);
+  assert.match(html, /http-equiv="Content-Security-Policy"/, 'GitHub Pages requires an HTML CSP fallback');
 
   if (route === 'feedback') {
     assert.match(html, /<form[^>]*method="post"/);
@@ -111,7 +117,7 @@ assert.ok(
 );
 
 console.log(
-  `Built HTML verified: ${routes.length} routes, local links, CSP compatibility and landmarks.`
+  `Built HTML verified: ${pages.length} pages including 404, local links, CSP compatibility and landmarks.`
 );
 
 console.log(fileURLToPath(directory));

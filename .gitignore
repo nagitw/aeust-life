@@ -1,8 +1,11 @@
 node_modules/
 dist/
+pages-dist/
+selfhosted-dist/
 .astro/
 .wrangler/
 .local/
+.scratch/
 .npm-cache/
 .env
 .env.*

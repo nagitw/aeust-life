@@ -1,4 +1,4 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="走到還沒開的小路了"><section class="shell section"><div class="empty-state"><span class="mono">404 / A LITTLE DETOUR</span><h1>這條小路，<br />還沒開通。</h1><p>頁面可能不存在，或網址有個小地方打錯了。</p><a class="button primary" href="/aeust-life/explore/">回到生活入口 ↗</a></div></section></Layout>
+<Layout title="走到還沒開的小路了"><section class="shell section"><div class="empty-state"><span class="mono">404 / A LITTLE DETOUR</span><h1>這條小路，<br />還沒開通。</h1><p>頁面可能不存在，或網址有個小地方打錯了。</p><a class="button primary" href={`${import.meta.env.BASE_URL}explore/`}>回到生活入口 ↗</a></div></section></Layout>

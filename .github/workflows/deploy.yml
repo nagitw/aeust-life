@@ -1,10 +1,7 @@
 
-name: Deploy AEUST Life
+name: Publish GitHub Pages preview (manual only)
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -39,7 +36,12 @@ jobs:
         run: npm ci
 
       - name: Build Astro website
-        run: npm run build
+        run: |
+          npm run check
+          npm run check:tests
+          npm test
+          npm run build
+          npm run test:build
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

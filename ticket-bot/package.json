@@ -1,0 +1,16 @@
+{
+  "name": "@aeust-life/ticket-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.13.0 <25" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "register": "node --env-file-if-exists=.env src/register.ts",
+    "check": "tsc --project tsconfig.json --noEmit",
+    "build": "tsc --project tsconfig.build.json",
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "test:integration": "node scripts/integration-launcher.ts"
+  },
+  "dependencies": { "discord.js": "14.27.0" }
+}

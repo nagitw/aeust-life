@@ -1,3 +1,4 @@
+import { verifyChallenge } from './turnstile.ts';
 import type { Env } from './types.ts';
 import { validateFeedback } from '../../shared/feedback.ts';
 
@@ -65,8 +66,8 @@ export default {
     if (request.method === 'OPTIONS') {
       const method = request.headers.get('Access-Control-Request-Method');
       const headers = (request.headers.get('Access-Control-Request-Headers') ?? '').toLowerCase().split(',').map(value => value.trim()).filter(Boolean);
-      if (method !== 'POST' || headers.some(header => header !== 'content-type')) return response(403, { ok: false }, origin);
-      return response(204, null, origin, { 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' });
+      if (method !== 'POST' || headers.some(header => !['content-type', 'x-turnstile-token'].includes(header))) return response(403, { ok: false }, origin);
+      return response(204, null, origin, { 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type, X-Turnstile-Token', 'Access-Control-Max-Age': '600' });
     }
 
     try {
@@ -95,9 +96,15 @@ export default {
       }
       const validation = validateFeedback(payload);
       if (!validation.ok) return response(400, { ok: false, message: validation.message }, origin);
-      const result = await env.DB.prepare('INSERT INTO feedback (id, type, content) VALUES (?, ?, ?)')
-        .bind(crypto.randomUUID(), validation.value.type, validation.value.content).run();
+      const challenge = await verifyChallenge(request, env);
+      if (!challenge.ok) return response(challenge.status, { ok: false, message: '安全驗證未完成，請重新驗證後再試。內容已保留。' }, origin);
+      // A unique primary key prevents concurrent replays even during Siteverify convergence.
+      // Store only a one-way digest; never store or log the token.
+      const id = challenge.fingerprint ? 'challenge-v1:' + challenge.fingerprint : crypto.randomUUID();
+      const result = await env.DB.prepare('INSERT OR IGNORE INTO feedback (id, type, content) VALUES (?, ?, ?)')
+        .bind(id, validation.value.type, validation.value.content).run();
       if (!result.success) throw new Error('write_failed');
+      if (result.meta?.changes === 0) return response(409, { ok: false, message: '此驗證已使用，請勿重複送出。' }, origin);
       return response(201, { ok: true }, origin);
     } catch {
       securityEvent('feedback_service_unavailable', 503);

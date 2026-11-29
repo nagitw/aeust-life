@@ -1,8 +1,36 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { discordEntryUrl } from '../config';
+const staticOnly = import.meta.env.PUBLIC_STATIC_ONLY === 'true';
+const discordUrl = discordEntryUrl(import.meta.env.PUBLIC_DISCORD_TICKET_URL);
 ---
-<Layout title="意見回饋"><section class="shell page-intro"><p class="eyebrow">YOUR IDEAS BELONG HERE.</p><h1>欸，我有個想法。</h1><p class="intro-description">想要的功能、卡住的地方，或一句小小的建議。<br />不用很完整，我們都想聽。</p></section><section class="shell feedback-grid section compact"><aside class="feedback-aside"><span class="feedback-spark" aria-hidden="true">✳</span><h2>不用署名，<br />也能讓這裡更好。</h2><p>我們只儲存回饋類型、內容與送出時間，不要求學號、姓名或聯絡方式。</p><p>請不要填寫密碼、學號或其他個人資料。匿名回饋無法個別回覆，也不會公開顯示。</p><p class="small-note">本機回饋儲存在本機資料庫。公開服務部署前，將確認保存期限、刪除流程與維護管道。</p></aside><form id="feedback-form" class="feedback-form" method="post" action="/api/feedback" novalidate><fieldset><legend>這次想聊什麼？ <span class="required">必填</span></legend><div class="type-options"><label><input type="radio" name="type" value="idea" required checked /><span>💡 功能建議</span></label><label><input type="radio" name="type" value="bug" /><span>🔧 問題回報</span></label><label><input type="radio" name="type" value="other" /><span>💬 其他想法</span></label></div></fieldset><label class="field-label" for="content">說來聽聽 <span class="required">必填</span></label><p id="content-help" class="field-help">請寫 10–2000 字。若遇到問題，可以描述操作步驟與裝置。</p><textarea id="content" name="content" rows="8" required aria-describedby="content-help content-count feedback-status" placeholder="如果可以在這裡找到＿＿＿，我的校園生活就會更方便⋯"></textarea><div class="field-meta"><span>不公開 · 不用登入</span><span id="content-count" aria-live="off">0 / 2000 字</span></div><div class="honeypot" aria-hidden="true"><label for="website">請保留空白</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div><p id="feedback-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p><button id="feedback-submit" class="button primary" type="submit" disabled>送出我的想法 <span aria-hidden="true">↗</span></button><p class="small-note">只有收到伺服器確認後，才會顯示送出成功。連線失敗時會保留內容；若結果不明，請先稍候再決定是否重試。</p><noscript><p class="form-status error">此表單需要 JavaScript 才能安全送出，請先啟用 JavaScript。</p></noscript></form></section></Layout>
+<Layout title="意見回饋"><section class="shell page-intro"><p class="eyebrow">YOUR IDEAS BELONG HERE.</p><h1>欸，我有個想法。</h1><p class="intro-description">想要的功能、卡住的地方，或一句小小的建議。<br />不用很完整，我們都想聽。</p></section>{staticOnly ? <section class="shell section compact" aria-labelledby="feedback-unavailable"><h2 id="feedback-unavailable">回饋功能暫不可用</h2><p>此版本目前僅提供靜態網站，回饋服務尚未啟用，因此暫不接受或儲存回饋。</p></section> : <section class="shell feedback-grid section compact"><aside class="feedback-aside"><span class="feedback-spark" aria-hidden="true">✳</span><h2>不用署名，<br />也能讓這裡更好。</h2><p>我們只儲存回饋類型、內容與送出時間，不要求學號、姓名或聯絡方式。</p><p>請不要填寫密碼、學號或其他個人資料。匿名回饋無法個別回覆，也不會公開顯示。</p><p class="small-note">本機回饋儲存在本機資料庫。公開服務部署前，將確認保存期限、刪除流程與維護管道。</p></aside><form id="feedback-form" data-turnstile-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITEKEY} class="feedback-form" method="post" action="/api/feedback" novalidate><fieldset><legend>這次想聊什麼？ <span class="required">必填</span></legend><div class="type-options"><label><input type="radio" name="type" value="idea" required checked /><span>💡 功能建議</span></label><label><input type="radio" name="type" value="bug" /><span>🔧 問題回報</span></label><label><input type="radio" name="type" value="other" /><span>💬 其他想法</span></label></div></fieldset><label class="field-label" for="content">說來聽聽 <span class="required">必填</span></label><p id="content-help" class="field-help">請寫 10–2000 字。若遇到問題，可以描述操作步驟與裝置。</p><textarea id="content" name="content" rows="8" required aria-describedby="content-help content-count feedback-status" placeholder="如果可以在這裡找到＿＿＿，我的校園生活就會更方便⋯"></textarea><div class="field-meta"><span>不公開 · 不用登入</span><span id="content-count" aria-live="off">0 / 2000 字</span></div><div class="honeypot" aria-hidden="true"><label for="website">請保留空白</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div><div id="feedback-challenge" role="group" aria-label="安全驗證"></div><p id="feedback-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p><button id="feedback-submit" class="button primary" type="submit" disabled>送出我的想法 <span aria-hidden="true">↗</span></button><p class="small-note">只有收到伺服器確認後，才會顯示送出成功。連線失敗時會保留內容；若結果不明，請先稍候再決定是否重試。</p><noscript><p class="form-status error">此表單需要 JavaScript 才能安全送出，請先啟用 JavaScript。</p></noscript></form></section>}
+<section class="shell section compact" aria-labelledby="discord-title">
+  <div class="discord-entry">
+    <p class="eyebrow">LET’S TALK IT THROUGH</p>
+    <h2 id="discord-title">想一起討論提案？</h2>
+    <p>{staticOnly ? '匿名回饋暫不可用。若下方已提供 Discord 入口，可前往查看提案管道。' : '你可以繼續使用上方匿名回饋，也可以透過 Discord 私人 Ticket 與開發者討論想法。'}Discord 需要帳號，並非匿名回饋。</p>
+    <ol aria-label="Discord 提案流程">
+      <li>加入伺服器</li>
+      <li>依伺服器指引開啟私人 Ticket</li>
+      <li>與開發者討論</li>
+      <li>提案審核</li>
+      <li>通過後排入開發計畫</li>
+    </ol>
+    <p>提案將依可行性與開發優先順序審核，送出不代表一定採納或立即開發。</p>
+    {discordUrl ? <a class="button primary" href={discordUrl}>到 Discord 提出想法 <span aria-hidden="true">↗</span></a> : <p class="small-note">{staticOnly ? 'Discord 提案入口準備中。' : 'Discord 提案入口準備中，歡迎先使用上方匿名回饋。'}</p>}
+  </div>
+</section>
+</Layout>
 <script>
   import { setupFeedbackForm } from '../scripts/feedback';
   setupFeedbackForm();
 </script>
+<style>
+  .discord-entry { padding: 24px; border: 1.5px solid var(--color-ink); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+  .discord-entry h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin-block: 12px 20px; }
+  .discord-entry p:not(.eyebrow) { color: var(--color-muted); margin-block: 16px; }
+  .discord-entry ol { padding-left: 24px; display: grid; gap: 12px; }
+  .discord-entry .button { width: 100%; text-align: center; }
+  @media (min-width: 700px) { .discord-entry { padding: 32px; } .discord-entry .button { width: auto; } }
+</style>

@@ -1,0 +1,113 @@
+---
+const reviews = [
+  { title: '走路上課，早晨多留一點時間', area: '亞東醫院站周邊', rent: 8500, type: '獨立套房', score: 8, recommend: true, period: '2024.09–2025.06', commute: '步行約 12 分鐘', pros: ['生活機能方便', '採光充足'], cons: ['尖峰時段車聲較明顯', '沒有電梯'], story: '喜歡走路就能到校的便利。對聲音敏感的人，可能要多考慮。' },
+  { title: '省下房租，也要接受共用空間', area: '浮洲周邊', rent: 6000, type: '雅房', score: 7, recommend: true, period: '2024.02–2025.01', commute: '自行車約 18 分鐘', pros: ['租金負擔較低', '房間收納足夠'], cons: ['衛浴需要共用', '晾衣空間有限'], story: '預算有限時是可以考慮的選擇，但要能接受和室友協調生活習慣。' },
+  { title: '空間夠用，隔音卻影響休息', area: '亞東醫院站周邊', rent: 10000, type: '分租套房', score: 4, recommend: false, period: '2024.09–2025.02', commute: '步行約 15 分鐘', pros: ['房間寬敞', '距離校園近'], cons: ['隔音不佳', '浴室通風較弱'], story: '雖然上課方便，但晚上容易聽見鄰房聲音，對重視睡眠的我來說不適合。' },
+  { title: '交通便利，生活成本需要多算一些', area: '府中站周邊', rent: 12500, type: '獨立套房', score: 6, recommend: false, period: '2023.09–2024.08', commute: '捷運加步行約 25 分鐘', pros: ['大眾運輸方便', '附近採買選擇多'], cons: ['租金較高', '假日街道較吵'], story: '出門很方便，但以我的學生預算來說，房租加上通勤費用超出期待。' },
+];
+const areas = [...new Set(reviews.map(review => review.area))];
+const types = [...new Set(reviews.map(review => review.type))];
+---
+<section class="shell page-intro housing-intro">
+  <a class="breadcrumb" href={`${import.meta.env.BASE_URL}explore/`}>← 回到探索</a>
+  <p class="eyebrow">06 / FIND YOUR HOME</p>
+  <p class="guide-name">學長姐租屋指南</p>
+  <h1>大學了，你還沒有宿舍可以住嗎？</h1>
+  <p class="intro-description">要不要讓學長姐推薦你一下租屋處？</p>
+  <div class="guide-belief"><span aria-hidden="true">⌂</span><p>學長姐推薦的不一定是 10 分中的 10 分，但一定是真實居住心得。<br /><strong>好壞評價都能分享，不做房仲廣告。</strong><br />這是未來投稿的核心理念；目前以下內容全部為虛構示範，並非真實居住評價。</p></div>
+</section>
+<section class="shell section compact" aria-labelledby="reviews-title" data-housing-guide>
+  <div class="section-heading"><div><p class="eyebrow">LIVED IN, TALKED ABOUT</p><h2 id="reviews-title">先看看生活，再決定住哪裡。</h2></div><p>推薦與不推薦，都有值得聽的理由。<br />分數為個人感受，1 分最低、10 分最高。</p></div>
+  <p class="demo-notice"><strong>示範資料 · 非實際房源</strong><br />地區、租金、評分、居住期間及心得皆用於介面展示，不代表特定房屋或房東。僅顯示概略區域，不收錄精確地址、姓名、聯絡方式或其他個資；未串接後端。</p>
+  <form class="housing-filters" aria-label="篩選租屋心得" hidden>
+    <label>區域<select name="area"><option value="">全部區域</option>{areas.map(area => <option value={area}>{area}</option>)}</select></label>
+    <label>每月租金<select name="rent"><option value="">全部租金</option><option value="low">NT$8,000 以下（含）</option><option value="mid">NT$8,001–12,000</option><option value="high">超過 NT$12,000</option></select></label>
+    <label>房型<select name="type"><option value="">全部房型</option>{types.map(type => <option value={type}>{type}</option>)}</select></label>
+    <button class="button" type="reset">清除篩選</button>
+  </form>
+  <noscript><p class="small-note">啟用 JavaScript 即可使用篩選；目前顯示全部示範心得。</p></noscript>
+  <p class="result-count" role="status" aria-live="polite" aria-atomic="true" data-result-count>共 {reviews.length} 則示範心得</p>
+  <div class="review-grid">
+    {reviews.map((review, index) => <article class="review-card" data-review data-area={review.area} data-rent={review.rent} data-type={review.type}>
+      <div class="review-top"><span class="mono">DEMO / 0{index + 1}</span><span class:list={['recommendation', { negative: !review.recommend }]}>{review.recommend ? '推薦' : '不推薦'} · 示範</span></div>
+      <p class="review-area">{review.area} · {review.type}</p><h3>{review.title}</h3>
+      <div class="review-price"><strong>NT${review.rent.toLocaleString('en-US')}<small> / 月</small></strong><span class="score" aria-label={`示範評分 ${review.score} 分，滿分 10 分`}>{review.score}<small> / 10 分</small></span></div>
+      <p class="rent-note">示意月租，不含水電與其他費用</p>
+      <dl class="review-facts"><div><dt>居住期間（示意）</dt><dd>{review.period}</dd></div><div><dt>到校通勤（示意）</dt><dd>{review.commute}</dd></div></dl>
+      <p class="review-story">「{review.story}」</p>
+      <div class="pros-cons"><div><h4>喜歡的地方</h4><ul>{review.pros.map(pro => <li>{pro}</li>)}</ul></div><div><h4>需要考慮</h4><ul>{review.cons.map(con => <li>{con}</li>)}</ul></div></div>
+      <p class="privacy-note">虛構示範心得 · 僅顯示概略區域 · 無精確地址與個資</p>
+    </article>)}
+  </div>
+  <div class="empty-state" data-no-results hidden><h3>這個組合還沒有示範心得。</h3><p>試著調整區域、租金或房型，或使用「清除篩選」查看全部。</p></div>
+  <aside class="submission"><div><p class="eyebrow">YOUR STORY MATTERS</p><h2>你的居住經驗，也值得被聽見。</h2><p>未來將開放學長姐投稿，分享推薦與不推薦的真實心得。投稿與審核方式仍在規劃中，目前不收集任何租屋資料。</p></div><div><button class="button" type="button" disabled aria-describedby="submission-status">分享租屋心得 · 尚未開放</button><p id="submission-status" class="small-note">預留未來投稿功能</p></div></aside>
+</section>
+
+<script>
+  const guide = document.querySelector<HTMLElement>('[data-housing-guide]');
+  if (guide) {
+    const form = guide.querySelector<HTMLFormElement>('form')!;
+    const cards = [...guide.querySelectorAll<HTMLElement>('[data-review]')];
+    const count = guide.querySelector<HTMLElement>('[data-result-count]')!;
+    const empty = guide.querySelector<HTMLElement>('[data-no-results]')!;
+    const update = () => {
+      const values = new FormData(form);
+      const area = values.get('area');
+      const rent = values.get('rent');
+      const type = values.get('type');
+      let visible = 0;
+      cards.forEach(card => {
+        const price = Number(card.dataset.rent);
+        const matchesRent = !rent || (rent === 'low' && price <= 8000) || (rent === 'mid' && price > 8000 && price <= 12000) || (rent === 'high' && price > 12000);
+        card.hidden = !((!area || area === card.dataset.area) && (!type || type === card.dataset.type) && matchesRent);
+        if (!card.hidden) visible++;
+      });
+      count.textContent = `共 ${visible} 則示範心得`;
+      empty.hidden = visible !== 0;
+    };
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('change', update);
+    form.addEventListener('reset', () => {
+      form.querySelectorAll('select').forEach(select => { select.selectedIndex = 0; });
+      update();
+    });
+    form.hidden = false;
+    update();
+  }
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .housing-intro h1 { max-width: 900px; font-size: clamp(2.4rem, 4.8vw, 4.4rem); }
+  .guide-name { color: var(--color-muted); font-weight: 700; margin-bottom: 14px; }
+  .guide-belief { display: flex; gap: 24px; align-items: center; margin-top: 32px; padding: 26px; background: var(--color-lime); border: 1px solid var(--color-ink); border-radius: 10px; }
+  .guide-belief > span { font-size: 3.5rem; line-height: 1; }
+  .demo-notice { padding: 20px 24px; border: 1px solid var(--color-line); border-left: 4px solid var(--color-accent); border-radius: 6px; background: var(--notice-surface); font-size: .9rem; }
+  .housing-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 16px; align-items: end; margin-top: 28px; }
+  label { display: grid; gap: 8px; font-weight: 700; min-width: 0; }
+  select { width: 100%; min-width: 0; min-height: 48px; padding: 10px; border: 1px solid var(--color-ink); border-radius: 5px; background: var(--field-surface); color: var(--color-ink); font: inherit; }
+  .housing-filters button { background: transparent; }
+  .result-count { margin-block: 24px 16px; font-size: .9rem; color: var(--color-muted); }
+  .review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .review-card { padding: 28px; border: 1.5px solid var(--color-ink); border-radius: 10px; background: var(--surface); min-width: 0; }
+  .review-top, .review-price { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .recommendation { padding: 4px 12px; border-radius: 20px; background: var(--color-lime); font-size: .8rem; font-weight: 700; }
+  .negative { background: #f5d7c7; }
+  .review-area { margin-top: 24px; margin-bottom: 8px; color: var(--color-muted); font-size: .85rem; }
+  .review-price { margin-top: 24px; }
+  .review-price strong { font-size: 1.5rem; } .review-price small { font-size: .8rem; font-weight: 500; }
+  .score { font-size: 1.8rem; font-weight: 800; }
+  .rent-note, .privacy-note { font-size: .75rem; color: var(--color-muted); }
+  .review-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 18px; border-block: 1px solid var(--color-line); margin-block: 20px; }
+  dt { font-size: .75rem; color: var(--color-muted); } dd { margin: 4px 0 0; font-size: .9rem; }
+  .review-story { margin-bottom: 20px; }
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  h4 { margin: 0; font-size: .95rem; } ul { margin: 8px 0 0; padding-left: 20px; font-size: .85rem; }
+  .privacy-note { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+  .submission { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 48px; padding: 32px; border: 1px solid var(--color-line); border-radius: 10px; }
+  .submission > div:first-child { max-width: 650px; } .submission h2 { font-size: 1.7rem; margin-bottom: 16px; }
+  .submission button { cursor: not-allowed; background: var(--color-paper); }
+  @media (max-width: 960px) { .housing-filters { grid-template-columns: 1fr 1fr; } .submission { flex-direction: column; align-items: start; } }
+  @media (max-width: 640px) { .review-grid, .housing-filters { grid-template-columns: 1fr; } .review-card { padding: 22px; } .guide-belief { align-items: start; padding: 20px; gap: 16px; } .guide-belief > span { display: none; } .submission { padding: 22px; } }
+  @media (max-width: 380px) { .pros-cons, .review-facts { grid-template-columns: 1fr; } }
+</style>

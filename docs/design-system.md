@@ -24,3 +24,8 @@
 - 動效：只用短 transition；`prefers-reduced-motion` 關閉。無自動輪播／閃爍。
 
 自製 CSS 票券、幾何圖形與 favicon，沒有學校標誌或第三方圖片。實際手機／平板／桌面與讀屏 QA 仍需依 verification.md 完成，不能僅憑 CSS 宣稱全面無障礙相容。
+
+## Pilot semantic surfaces and dark mode
+The same existing palette/layout is retained. OS prefers-color-scheme selects paper/ink/surface/field/notice/focus/error/success tokens from global.css; no stored preference or third-party font is added. Original pastel graphic surfaces explicitly retain dark graphic ink. Component-local surface/field colors consume the shared semantic tokens instead of independent hardcoded whites. Dark-mode verification is required alongside light mode before acceptance.
+
+Existing product has no sidebar, modal/dialog, toast or table workflow. Do not add unused components to claim coverage: future components must use shared surfaces/borders, 48px actions, visible focus, named labels and appropriate native semantics; dialogs need focus containment/restore, Escape, labelled title and intentional stacking. Loading/empty/error states must remain textual and accessible. Prefer grid minmax(0,1fr), flex min-width:0 and local table scrolling; never blanket document clipping.

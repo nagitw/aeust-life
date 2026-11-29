@@ -13,7 +13,7 @@ export function openLocalDatabase(filename = ':memory:') {
       let parameters: (string | number | null)[] = [];
       return {
         bind(...values) { parameters = values; return this; },
-        async run() { statement.run(...parameters); return { success: true }; },
+        async run() { const result = statement.run(...parameters); return { success: true, meta: { changes: Number(result.changes) } }; },
       };
     },
   };

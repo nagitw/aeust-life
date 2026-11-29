@@ -1,0 +1,503 @@
+{
+  "colorScheme": "dark",
+  "browserVersion": "158.0.4370.45",
+  "viewportHeight": 960,
+  "deviceScaleFactor": 1,
+  "results": [
+    {
+      "route": "home",
+      "width": 320,
+      "digest": "3b21cb30d54d3d8c45e684530fa766e5d689509ce839f8d587d95b90b7a61775"
+    },
+    {
+      "route": "explore",
+      "width": 320,
+      "digest": "3ff5a2d5005a33cf42c738f9a384c19631c61d40a4fe5696f8c5d8dfedb646ed"
+    },
+    {
+      "route": "events",
+      "width": 320,
+      "digest": "47f447835bef2c02945e0897ddc31e38adcf4b6e69c78c0c0a5ccf250b05e850"
+    },
+    {
+      "route": "clubs",
+      "width": 320,
+      "digest": "88e794593b2387113066eb33dc16831874ebee654ab94d01572fcef7660d0801"
+    },
+    {
+      "route": "hangouts",
+      "width": 320,
+      "digest": "252abe202b82db53d27774be36100bc3bb69e7cce9dd3e8545be32b395a60830"
+    },
+    {
+      "route": "food",
+      "width": 320,
+      "digest": "e4dbc781a98f952abfe09c3b34344091a6946918a5f24c4e47ba283cb187551d"
+    },
+    {
+      "route": "marketplace",
+      "width": 320,
+      "digest": "19ac6f65f037f1c89839e64cc760b427a297867af1e9d6526e310bf16822234d"
+    },
+    {
+      "route": "housing",
+      "width": 320,
+      "digest": "82c845693e2680e0182713ee0343a638db2bccfb14f507c72944ba8dada18fdf"
+    },
+    {
+      "route": "feedback",
+      "width": 320,
+      "digest": "beec0d68c6fbd1cd670d00a038bdbb26f21b0499095b87a4181bad756313493e"
+    },
+    {
+      "route": "roadmap",
+      "width": 320,
+      "digest": "68a291da07a4a5b40bc978918d1a86d621bfc5ece7aa302c8afa582d2fec455d"
+    },
+    {
+      "route": "about",
+      "width": 320,
+      "digest": "93a8e742a24c0ad951ce92614fe43222ef6bdddc8bcc0834fcde0f731711f92f"
+    },
+    {
+      "route": "home",
+      "width": 375,
+      "digest": "36194139d78de3d6c82a190382b210d5ea9dc0e152dd407fd7b5782d09405a2d"
+    },
+    {
+      "route": "explore",
+      "width": 375,
+      "digest": "1c986b36963d6200f25b86f8a1699e18cd05f3d78b62d9ba79537e6c249217c5"
+    },
+    {
+      "route": "events",
+      "width": 375,
+      "digest": "ed502393fbe7ab065d3ddbf99fe6cebf823d967b27a046912e6d6c7a3874dfd5"
+    },
+    {
+      "route": "clubs",
+      "width": 375,
+      "digest": "2036d9be774e852e0ed31f824f6d3c737c2e58f4e98438b8f2b520154a8c31c0"
+    },
+    {
+      "route": "hangouts",
+      "width": 375,
+      "digest": "3ee611dc3269d32dad21ba88175db6aa3833d4028153a31ee7b807ce9441b2a3"
+    },
+    {
+      "route": "food",
+      "width": 375,
+      "digest": "7a0c90613b4dd5f6971a06d46f9e34cdc21b0950c1c2fe8a452108deed182d75"
+    },
+    {
+      "route": "marketplace",
+      "width": 375,
+      "digest": "fb0dd0182bf435f9a72c5b12204df4f37d6bdb3385aee401932a8b883ffdcbca"
+    },
+    {
+      "route": "housing",
+      "width": 375,
+      "digest": "cd6c8b9197007c8a2b5e8b0ceac71fd3feda3744512dec5bdbcccd1366d84aa9"
+    },
+    {
+      "route": "feedback",
+      "width": 375,
+      "digest": "30ec01ff2aae5ab5310f91948c73490693f08878e7d339ea0e76ecdffe1c2e80"
+    },
+    {
+      "route": "roadmap",
+      "width": 375,
+      "digest": "794172608173dce91546df5de558ac4e93d06fd34f0714933e7e3e1e04798488"
+    },
+    {
+      "route": "about",
+      "width": 375,
+      "digest": "f82572f6676f1d0ca9b53b9dc4a236ada02df67240201394518f905f0e6065ac"
+    },
+    {
+      "route": "home",
+      "width": 390,
+      "digest": "911c6927d749268997cb28081d6ad3d76f862aa06f43c38a4429101bd83629d5"
+    },
+    {
+      "route": "explore",
+      "width": 390,
+      "digest": "c1c92dd33322f842c6a50fbba7146ad78a7a9c826398653325116cc0e9f3c68e"
+    },
+    {
+      "route": "events",
+      "width": 390,
+      "digest": "6b3ae38588ca8062ed464a78313bdaebd268ad0c66440211e3189de62ca5fccd"
+    },
+    {
+      "route": "clubs",
+      "width": 390,
+      "digest": "78c11c40040aca6f3f193f927e436b4dea447051ae9f824dce1e830b1d55976b"
+    },
+    {
+      "route": "hangouts",
+      "width": 390,
+      "digest": "c75794b4808a5e51aebb73ec525819beb5752a01df4486cef05986aaaba09eac"
+    },
+    {
+      "route": "food",
+      "width": 390,
+      "digest": "ed58d4215e91892e484362a7d2df5f80278f583de3a143de8ff73a6181d2914a"
+    },
+    {
+      "route": "marketplace",
+      "width": 390,
+      "digest": "53e3bdee00fba0fc00f83f247aac37611274c9c576c8852604a467bb49809dfe"
+    },
+    {
+      "route": "housing",
+      "width": 390,
+      "digest": "96e4ea08c19af98b0f614614e381692b3971addb6f2a65b5e26e1dc6bb9a0fd2"
+    },
+    {
+      "route": "feedback",
+      "width": 390,
+      "digest": "0b6ecbf5a039df6dc71e1f5cc7747018c21747212fa49f48177f196f97e648fd"
+    },
+    {
+      "route": "roadmap",
+      "width": 390,
+      "digest": "399579ace479d5df8f888cd35743fd42185b1faa6b5f9e7626fddf0455af8bd1"
+    },
+    {
+      "route": "about",
+      "width": 390,
+      "digest": "21a44ee2b662c8341bf36fb5cf730e3def05297f3615ee6688d0d72cc64cfc42"
+    },
+    {
+      "route": "home",
+      "width": 430,
+      "digest": "80c15e1260d80018d0ec37a314658b96b8c68dfc357e08ed7f8480e3f32a5bd4"
+    },
+    {
+      "route": "explore",
+      "width": 430,
+      "digest": "e3d53b6e89f84ba157ab66bc018a076deca440608eb36f712e40b68f4aa8ca93"
+    },
+    {
+      "route": "events",
+      "width": 430,
+      "digest": "a2614d817025d8f98f938fdfd7871d3e6d3e0c45ea549fcce8af624c62f2f765"
+    },
+    {
+      "route": "clubs",
+      "width": 430,
+      "digest": "363ca61a2e0eab616e4f6fb4108fe6e0a05e690219d3bc1affe05947d5e86303"
+    },
+    {
+      "route": "hangouts",
+      "width": 430,
+      "digest": "868ae3a923a93ca10aed817eeb1baba88cdd5bf205eab6776ddf451d9ff3741f"
+    },
+    {
+      "route": "food",
+      "width": 430,
+      "digest": "cb6bf7e53a057442e1520afed897e0be5d1829987c8acbb43fa3846787eb0020"
+    },
+    {
+      "route": "marketplace",
+      "width": 430,
+      "digest": "8a6064f5f530baa789ec805f5bd7791ab8c2cf85dbbae8e50d8d4474b33e86ee"
+    },
+    {
+      "route": "housing",
+      "width": 430,
+      "digest": "177ba2740fdbd3d16e11fa171d300c702e079af44fb9a67f748184e6230a8d43"
+    },
+    {
+      "route": "feedback",
+      "width": 430,
+      "digest": "5928df1da685f44bb4a1f1f346c37d768d269ca1f67ea73df91c611ddd168859"
+    },
+    {
+      "route": "roadmap",
+      "width": 430,
+      "digest": "ccaeb72cc5c50e5cda63dcbf3b83f86090e3b8faba26542243d340c78f65ef03"
+    },
+    {
+      "route": "about",
+      "width": 430,
+      "digest": "602a4dcd220295d9c03ee2522eacb995bd9b11283364573a08a7a5c8d4343bac"
+    },
+    {
+      "route": "home",
+      "width": 768,
+      "digest": "a22960cc4a46fae60ccffb1d4a3394727911354d44f019750ba0f2ed0dd0215e"
+    },
+    {
+      "route": "explore",
+      "width": 768,
+      "digest": "1a4565d25a8ac6621c4fc00efef8ff233619c46bd1f0d7fe1ff5e2b59463c40d"
+    },
+    {
+      "route": "events",
+      "width": 768,
+      "digest": "930c16c462c1d9b9c87216a72ff988f46036640bec57781e5152135891f4ee97"
+    },
+    {
+      "route": "clubs",
+      "width": 768,
+      "digest": "f7746a2d84605e94a039a3ecfc9563c9e881eca3fdadfa7d0a1c501ac987b199"
+    },
+    {
+      "route": "hangouts",
+      "width": 768,
+      "digest": "00337f5c28e12c8cbab82f66e4e85ea83e927712fa1d628084f046076461d693"
+    },
+    {
+      "route": "food",
+      "width": 768,
+      "digest": "1f04a33716fe78c2d59397ee9652a8c2f68004e8673e259236aac9c28ae15f35"
+    },
+    {
+      "route": "marketplace",
+      "width": 768,
+      "digest": "704e210b884c5b19fa59e2bc7e3e499ee2af2c7051f4060bbecf90be27984316"
+    },
+    {
+      "route": "housing",
+      "width": 768,
+      "digest": "a3e3f53ff34a5a704e04094c4c4bb9d03363d4fe0da236396bc154b4633a4af3"
+    },
+    {
+      "route": "feedback",
+      "width": 768,
+      "digest": "e79b6fb7a3ee606e7de1a24355ba79cccc7ffc5c345b980987c4e0084cca5bf6"
+    },
+    {
+      "route": "roadmap",
+      "width": 768,
+      "digest": "186c411fe56dc0c9d2571c95fabff492a288ab57008b2b25866d98ce483932f3"
+    },
+    {
+      "route": "about",
+      "width": 768,
+      "digest": "695afc2192696e45228af45edb0ec6fde172da7fd447bd90842bda695381ce06"
+    },
+    {
+      "route": "home",
+      "width": 1024,
+      "digest": "44c859c1d0fc22209dbf40428f0cec1e56a270792edf7ea74f7d60f6e85cd8a5"
+    },
+    {
+      "route": "explore",
+      "width": 1024,
+      "digest": "6d6f37f09571c333b97cad28712363c52ae747c748a0792409eddcc78ef0e7e2"
+    },
+    {
+      "route": "events",
+      "width": 1024,
+      "digest": "e7404a0e93b550ce5e2c3ad14de895d89452a9ba24ba2220482e1664bdf85436"
+    },
+    {
+      "route": "clubs",
+      "width": 1024,
+      "digest": "ffe239a3065a4c3a182fc70d0ea358089029b072c21a11ef666cd0928d0963a4"
+    },
+    {
+      "route": "hangouts",
+      "width": 1024,
+      "digest": "7fef46b55b61a39c02c73e1111313302de288664f877a919fa009d861e5dcab0"
+    },
+    {
+      "route": "food",
+      "width": 1024,
+      "digest": "4dc920015fac2c619c4ef832ab140127b4880cea765f8a0365156f1a0a1f6c16"
+    },
+    {
+      "route": "marketplace",
+      "width": 1024,
+      "digest": "e99c119db8466754b822907619f75fe5e1177aec4320c0d1cb063dbc10ad4889"
+    },
+    {
+      "route": "housing",
+      "width": 1024,
+      "digest": "22fd28f62990cf7de887cb227738886ebf410be9f6eb315944c0c78744503bce"
+    },
+    {
+      "route": "feedback",
+      "width": 1024,
+      "digest": "90e393a1c495a4a279b262226f0ba3e99bf2a821612da61d8912db54b83fe9ab"
+    },
+    {
+      "route": "roadmap",
+      "width": 1024,
+      "digest": "2f3da78cbaf328c0181188aa70981fc825cd1938616e01f63e64d2899426fcfe"
+    },
+    {
+      "route": "about",
+      "width": 1024,
+      "digest": "d6b8f5deb173c43b91aae5043b1a0792003e6d3680aed3e058c2ce72a111116f"
+    },
+    {
+      "route": "home",
+      "width": 1280,
+      "digest": "8680c889c938f4dafdfd182b2b917f6a571ab5f1e49b85d4b51fc48ee1c30ff7"
+    },
+    {
+      "route": "explore",
+      "width": 1280,
+      "digest": "0fa5e164d38aaf4e080bd5d6a344bc15882453ed16b954a6aea89e2c7b5f6575"
+    },
+    {
+      "route": "events",
+      "width": 1280,
+      "digest": "6e674ca1e1faf2cfe2fa34bdf151cb95cf0475907ef6824eb802d9752810f7a2"
+    },
+    {
+      "route": "clubs",
+      "width": 1280,
+      "digest": "9ad63dea899231cea10db82892189b5a1410e8dbc90985e1c7c15c354ccdfc06"
+    },
+    {
+      "route": "hangouts",
+      "width": 1280,
+      "digest": "0444e790e99048d0f8a18332b3196965b5196ddb098973f4b4defe7454f4df8f"
+    },
+    {
+      "route": "food",
+      "width": 1280,
+      "digest": "a8e66f8b8d13ba1e7805900f6815c16014867e71a5650a12146ec3a304dd1d9d"
+    },
+    {
+      "route": "marketplace",
+      "width": 1280,
+      "digest": "365267f01c349299e69fa5edff4b1e67b06a0ca3a91d6c91803937e0c9257149"
+    },
+    {
+      "route": "housing",
+      "width": 1280,
+      "digest": "fd15c20361aba82f165acb9d0423d7f7a1196f35d051cb17b5e0ca868163eb89"
+    },
+    {
+      "route": "feedback",
+      "width": 1280,
+      "digest": "f3554690ed2ef2339b9ce2a795745476a64846b0f0595d7156182b7a882fc9f0"
+    },
+    {
+      "route": "roadmap",
+      "width": 1280,
+      "digest": "94369784f334b7e183d6eb68ea18dbdfd97a28616de6108da0afdc95390c6d1f"
+    },
+    {
+      "route": "about",
+      "width": 1280,
+      "digest": "edc441b4b5e5333ef28f427a6040c0560a9347d852679d9ebbc4ff51d74ab31e"
+    },
+    {
+      "route": "home",
+      "width": 1440,
+      "digest": "1d4223b9ff3def82ddd0f4ca1f009b4299d477500f3fe3f57b628ecc8b95e965"
+    },
+    {
+      "route": "explore",
+      "width": 1440,
+      "digest": "b3a97177bb604b549a7c79478b8a34c0078ca778d50b53eb2989971a755610dc"
+    },
+    {
+      "route": "events",
+      "width": 1440,
+      "digest": "2a1eefb49b1c684101e0d90ea7bf60a2c63df482584f276c50729aa2452327be"
+    },
+    {
+      "route": "clubs",
+      "width": 1440,
+      "digest": "73c0096b49e928f78a507806da060815feaca5d003a920fd2e28ba7274185d04"
+    },
+    {
+      "route": "hangouts",
+      "width": 1440,
+      "digest": "5ae2ae576ecf0af4f55a0faf4531652b3d54b85059049f6a57aba2801af0228d"
+    },
+    {
+      "route": "food",
+      "width": 1440,
+      "digest": "6b395c3266ac191c6d2a287a7b91a5e30ca9317c0602a7af002faaa5b1e5d76f"
+    },
+    {
+      "route": "marketplace",
+      "width": 1440,
+      "digest": "55b6f0247068e7594c4f41705d72ecdc436a9a2ee961f84440653b2c05c6e7d0"
+    },
+    {
+      "route": "housing",
+      "width": 1440,
+      "digest": "d8ab6ac9636184d3ee7dbeec4854085e4837d7e3b762249655f6ad618a7aa281"
+    },
+    {
+      "route": "feedback",
+      "width": 1440,
+      "digest": "8c8e495c222435dfb996ebc8fb16c0336909f10e28c4470ea11640907cfbcb4c"
+    },
+    {
+      "route": "roadmap",
+      "width": 1440,
+      "digest": "aa5188584674fd06a352b90740739b67ca92d16225fba824586541545a10cbf8"
+    },
+    {
+      "route": "about",
+      "width": 1440,
+      "digest": "0eb5e6e243e9db93bf099b9fc2eabe37096b0d0fb6d6834a28238c3b5e5d2886"
+    },
+    {
+      "route": "home",
+      "width": 1920,
+      "digest": "e3485404cc58c648d27b1989d28c88bb9cddbd419b8a325add7b115d14c41452"
+    },
+    {
+      "route": "explore",
+      "width": 1920,
+      "digest": "6395e347c546ea6642e01795a00a5c680aeea871a5aca7266d1ce7603e844ceb"
+    },
+    {
+      "route": "events",
+      "width": 1920,
+      "digest": "96e64bb5b4ce9179606d0fc66c8bb5aca75610c23d338bc53e79cd322193d942"
+    },
+    {
+      "route": "clubs",
+      "width": 1920,
+      "digest": "81f6ee59271792a2bf03a28c1f00e13aa6e13619af796e29eef921d1105a78f7"
+    },
+    {
+      "route": "hangouts",
+      "width": 1920,
+      "digest": "61029c89d7609466e5500e77890dfbb35345d5d475d5f02ce1ffe8b57084743b"
+    },
+    {
+      "route": "food",
+      "width": 1920,
+      "digest": "05b4b1699b98e065eb08cf7911a52eddbad260da19935688fe69a19b876c6544"
+    },
+    {
+      "route": "marketplace",
+      "width": 1920,
+      "digest": "dfe32b5e5dcc226e9b2fcef0eb1bb2ab63bbde0de8a44923e2b74e8bec2b7b32"
+    },
+    {
+      "route": "housing",
+      "width": 1920,
+      "digest": "ba33810041efa66c680a9da64e2106095efa954d8c1a4b703deeb84d23ecec3e"
+    },
+    {
+      "route": "feedback",
+      "width": 1920,
+      "digest": "5e619221d4b8be3a32a9cd0c31d427a702d587248424ad038a95101fd6884e13"
+    },
+    {
+      "route": "roadmap",
+      "width": 1920,
+      "digest": "a294fc47106e736eca58396ad5a096306b266d55c96a889bb7fc4aacb7c6fe0e"
+    },
+    {
+      "route": "about",
+      "width": 1920,
+      "digest": "466ce7cfa1756f06b45fe21360b2883e1652c8934de97b02c94803e861e04ed0"
+    }
+  ]
+}

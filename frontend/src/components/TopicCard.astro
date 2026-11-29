@@ -8,5 +8,5 @@ const { topic } = Astro.props;
   <span class="topic-icon" aria-hidden="true">{topic.icon}</span>
   <h3>{topic.name}</h3>
   <p>{topic.description}</p>
-  <span class="card-status">{topic.slug === 'clubs' ? 'V1 · 探索社團' : '規劃中 · 先來看看'}</span>
+  <span class="card-status">{topic.slug === 'events' ? 'V0.3 · 活動中心' : topic.slug === 'clubs' ? 'V1 · 探索社團' : topic.slug === 'hangouts' ? 'V2 · 示範揪團' : topic.slug === 'food' ? 'V2 · 美食地圖' : '規劃中 · 先來看看'}</span>
 </a>

@@ -7,6 +7,7 @@
   "routes": [{ "pattern": "REPLACE_WITH_YOUR_DOMAIN/api/*", "zone_name": "REPLACE_WITH_YOUR_ZONE" }],
   "vars": {
     "ENVIRONMENT": "production",
+    "TURNSTILE_HOSTNAME": "REPLACE_WITH_YOUR_DOMAIN",
     "ALLOWED_ORIGINS": "https://REPLACE_WITH_YOUR_DOMAIN"
   },
   "d1_databases": [{
@@ -16,7 +17,7 @@
     "migrations_dir": "../database/migrations"
   }],
   "ratelimits": [
-    { "name": "FEEDBACK_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
-    { "name": "GLOBAL_LIMITER", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }
+    { "name": "FEEDBACK_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "GLOBAL_LIMITER", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
   ]
 }
