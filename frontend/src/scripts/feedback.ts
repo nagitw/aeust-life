@@ -23,6 +23,7 @@ export function setupFeedbackForm() {
   let api: ChallengeApi | undefined;
   let renderedTheme: 'light' | 'dark' | undefined;
   let themeChangedWhilePending = false;
+  let challengeGeneration = 0;
   const updateSubmit = () => { button.disabled = pending || !challengeReady; };
   const unavailable = () => {
     challengeReady = false; challengeToken = ''; updateSubmit();
@@ -32,19 +33,24 @@ export function setupFeedbackForm() {
   const currentTheme = (): 'light' | 'dark' => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   const renderChallenge = () => {
     if (!api || !sitekey) return;
+    const generation = ++challengeGeneration;
     try {
       if (widgetId !== undefined) api.remove(widgetId);
       challengeToken = '';
       challengeReady = false;
+      updateSubmit();
       renderedTheme = currentTheme();
       widgetId = api.render('#feedback-challenge', {
         sitekey,
         action: 'feedback',
         size: (document.querySelector('#feedback-challenge')?.clientWidth ?? 0) < 300 ? 'compact' : 'flexible',
         theme: renderedTheme,
-        callback: (token: string) => { challengeToken = token; challengeReady = true; updateSubmit(); },
-        'expired-callback': unavailable,
-        'error-callback': unavailable,
+        callback: (token: string) => {
+          if (generation !== challengeGeneration) return;
+          challengeToken = token; challengeReady = true; updateSubmit();
+        },
+        'expired-callback': () => { if (generation === challengeGeneration) unavailable(); },
+        'error-callback': () => { if (generation === challengeGeneration) unavailable(); },
       });
     } catch {
       unavailable();

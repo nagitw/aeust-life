@@ -13,6 +13,7 @@ This section is the current evidence for `feat/pilot-ui-refinement`, based on re
 | Root test suite | 69 passed, 1 platform-specific POSIX backup permission/symlink test skipped on Windows |
 | Cloudflare Pages build and artifact checks | PASS; 12 static routes, base-path assets, redirects, CSP metadata, active navigation |
 | Local production-artifact HTTP/browser suite | PASS; 10 routes, local SQLite feedback write, theme persistence/system sync, feedback validation/retention, keyboard/no-JS, Turnstile lifecycle |
+| Codex review regressions | PASS; sticky-header anchor positioning at 360px, 768px and 1440px; Turnstile submit gating after theme changes; stale challenge callbacks ignored |
 | Demo browser workflow | PASS with synthetic identities, local SQLite and mocked widget/Siteverify; login, session reload, CRUD, logout, theme refresh, 4 viewport widths |
 | Club/Event/Food/Hangouts/PassItOn browser workflows | PASS; existing filters/search/empty states/keyboard interactions and responsive checks |
 | Light visual capture | 99 route/width screenshots; 0 page errors, overflows or route failures |

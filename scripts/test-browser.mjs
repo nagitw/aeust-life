@@ -69,6 +69,26 @@ try {
     await page.goto(base + '/');
     await page.screenshot({ path: fileURLToPath(new URL(`home-${width}.png`, screenshots)), fullPage: true });
   }
+  for (const width of [360, 768, 1440]) {
+    await page.goto(base + '/');
+    await page.setViewportSize({ width, height: 960 });
+    await page.goto(base + '/marketplace/#items');
+    await page.waitForFunction(() => {
+      const target = document.querySelector('#items');
+      const header = document.querySelector('.site-header');
+      if (!target || !header) return false;
+      const targetTop = target.getBoundingClientRect().top;
+      const headerBottom = header.getBoundingClientRect().bottom;
+      return targetTop >= headerBottom && targetTop <= headerBottom + 64;
+    }).catch(async cause => {
+      const position = await page.evaluate(() => ({
+        hash: location.hash,
+        targetTop: document.querySelector('#items')?.getBoundingClientRect().top,
+        headerBottom: document.querySelector('.site-header')?.getBoundingClientRect().bottom,
+      }));
+      throw new Error(`Anchor is obscured at ${width}px: ${JSON.stringify(position)}`, { cause });
+    });
+  }
   await page.goto(base + '/feedback/');
   await page.locator('#content').fill('短');
   await page.locator('#feedback-submit').click();
@@ -102,5 +122,5 @@ try {
   await noJsPage.goto(base + '/feedback/');
   assert.equal(await noJsPage.locator('#feedback-submit').isDisabled(), true);
   assert.equal(await noJsPage.locator('#feedback-form').getAttribute('method'), 'post');
-  console.log('Browser: theme persistence/system sync, 30 responsive route checks, feedback validation/retention, keyboard and no-JS safety passed.');
+  console.log('Browser: theme persistence/system sync, 30 responsive route checks, 3 sticky-header anchor checks, feedback validation/retention, keyboard and no-JS safety passed.');
 } finally { await browser.close(); }

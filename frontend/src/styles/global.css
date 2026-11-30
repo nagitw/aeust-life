@@ -17,7 +17,7 @@
 
 :root { color-scheme: light; --space-section: clamp(3.5rem, 7vw, 6rem); }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.75; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-lime); color: var(--graphic-ink); }
 a { color: inherit; text-decoration: none; }
@@ -386,6 +386,7 @@ textarea[aria-invalid="true"] { border-color: var(--accent-text); }
 .site-footer { margin-top: 40px; }
 
 @media (max-width: 1050px) {
+  html { scroll-padding-top: 9rem; }
   .header-inner { grid-template-columns: auto 1fr; gap: 8px 18px; padding-block: 12px; }
   .header-inner nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
   .theme-control { justify-self: end; }

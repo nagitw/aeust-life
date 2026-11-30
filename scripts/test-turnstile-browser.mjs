@@ -23,14 +23,23 @@ try {
   await page.locator('#content').fill('隔離瀏覽器測試：請保留我的建議內容。');
   await page.evaluate(() => window.testChallenge.callback('synthetic-proof'));
   assert.equal(await button.isEnabled(), true);
+  await page.locator('#theme-select').selectOption('light');
+  assert.equal(await button.isDisabled(), true);
+  await page.waitForFunction(() => window.testChallenges.length === 3);
+  assert.equal(await page.evaluate(() => window.testChallenge.theme), 'light');
+  assert.deepEqual(await page.evaluate(() => window.testRemoved), ['synthetic-widget-0', 'synthetic-widget-1']);
+  await page.evaluate(() => window.testChallenges[1].callback('stale-proof'));
+  assert.equal(await button.isDisabled(), true);
+  await page.evaluate(() => window.testChallenge.callback('new-proof'));
+  assert.equal(await button.isEnabled(), true);
   await page.evaluate(() => window.testChallenge['expired-callback']());
   assert.equal(await button.isDisabled(), true);
   assert.ok(await page.locator('#content').inputValue());
-  await page.evaluate(() => window.testChallenge.callback('synthetic-proof'));
+  await page.evaluate(() => window.testChallenge.callback('new-proof'));
   let seen = false;
   await page.route('**/api/feedback', async route => {
-    assert.equal(route.request().headers()['x-turnstile-token'], 'synthetic-proof');
-    assert.equal(route.request().postData().includes('synthetic-proof'), false);
+    assert.equal(route.request().headers()['x-turnstile-token'], 'new-proof');
+    assert.equal(route.request().postData().includes('new-proof'), false);
     seen = true;
     await route.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false}' });
   });
@@ -39,7 +48,7 @@ try {
   await page.waitForFunction(() => window.testReset === 1);
   assert.equal(seen, true); assert.equal(await button.isDisabled(), true);
   assert.match(await page.locator('#content').inputValue(), /保留/);
-  await page.evaluate(() => window.testChallenge.callback('new-proof'));
+  await page.evaluate(() => window.testChallenge.callback('retry-proof'));
   assert.equal(await button.isEnabled(), true);
   await page.unroute('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit');
   await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', route => route.abort());
