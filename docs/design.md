@@ -11,7 +11,7 @@
 
 ## 視覺
 
-校園獨立刊物：米白紙張、墨色字、橘红主色、萊姆與淡紫輔色。大標題、粗線框、票券與貼紙圖形皆由 CSS／自製 SVG 形成。手機先行，鍵盤可操作，提供 reduced-motion、skip link、明確 focus。
+校園獨立刊物結合 Swiss editorial 的清楚網格與 Japanese minimalism 的留白：紙白／墨色、克制橘色、萊姆與淡紫點綴。保留自製票券與幾何圖形作為品牌記憶，導覽、卡片、表單使用一致的語意表面、細框與低調互動。手機先行，鍵盤可操作，提供 Light／Dark／System 主題、reduced-motion、skip link 與明確 focus。主題設定跨頁保存；Turnstile 隨有效主題重繪並要求新的驗證 token。
 
 ## 匿名回饋契約
 

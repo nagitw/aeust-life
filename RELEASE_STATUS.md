@@ -1,6 +1,14 @@
 # AEUST Life Pilot1.0 — Release status
 
-Current Phase: Phase III Cloudflare Staging activation — read-only inventory complete; awaiting explicit B1–B8 external-operation approval. **Release Readiness: NO-GO.** Pilot1.0 is not complete and no candidate tag is eligible.
+Current Phase: Phase IV UI/UX refinement on `feat/pilot-ui-refinement`, based on verified remote `release/pilot-1.0` commit `34aa58f`. **Production Readiness: NO-GO.** This branch is review-only; no Cloudflare resources, migrations, secrets, or deployments are changed.
+
+## Phase IV UI/UX
+- Remote release HEAD and tree both verified exactly against `34aa58f30539fffbad4a1ba605927ed720bd07ce`; work is isolated in a clean feature worktree. The original audit workspace and its uncommitted changes remain untouched.
+- Available GitHub refs do not identify separate complete GitHub Agent and Codex releases. The older `main` snapshot omits content and demo functions present in the selected release baseline; it was not merged over the newer release.
+- Added saved Light/Dark/System themes, early theme application, OS/system and cross-tab synchronization, shared semantic surfaces, responsive site-wide navigation and explicit-theme Turnstile refresh with challenge-token invalidation.
+- Final local checks: frontend/backend/test type checks, root69/70 tests (1 Windows POSIX-only skip), Pages + built-HTML checks, isolated production-artifact HTTP/browser, theme-aware feedback/Turnstile, demo CRUD/session workflow, and five guide interaction suites all pass. Light and dark captures each cover 11 routes × 9 viewport widths; selected axe checks report 0 violations. Full commands, counts and limitations are in `docs/release/test-report.md`.
+- Saved eight synthetic home/feedback screenshots at 375px and 1440px across both themes under `docs/release/phase4-ui/` for the PR.
+- No production deployment or Cloudflare resource mutation is authorized or performed. Await human review and acceptance before any staging/production deployment.
 
 ## Completed Tasks
 - Fetched/inventoried available Git refs and clean alternate worktree; compared main and preserved working version, with actual Playwright screenshots.

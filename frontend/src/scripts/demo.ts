@@ -1,22 +1,28 @@
 type ChallengeOptions={sitekey:string;action:string;size:string;theme:string;callback:(token:string)=>void;'expired-callback':()=>void;'error-callback':()=>void};
-type ChallengeApi={render:(container:string,options:ChallengeOptions)=>string;reset:(widget:string)=>void};
+type ChallengeApi={render:(container:string,options:ChallengeOptions)=>string;reset:(widget:string)=>void;remove:(widget:string)=>void};
 type RecordRow={id:string;type:string;content:string;created_at:string};
 export function setupDemo(){
  const root=document.querySelector<HTMLElement>('[data-demo-sitekey]');if(!root)return;
  const byId=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
  const status=byId<HTMLParagraphElement>('demo-status'),login=byId<HTMLFormElement>('demo-login'),app=byId<HTMLDivElement>('demo-app'),admin=byId<HTMLElement>('demo-admin');
  const code=byId<HTMLInputElement>('demo-code'),username=byId<HTMLSelectElement>('demo-username'),loginButton=byId<HTMLButtonElement>('demo-login-submit'),selected=byId<HTMLSelectElement>('demo-selected');
- const sitekey=root.dataset.demoSitekey;let csrf='',pending=false,loginToken='',writeToken='',loginWidget:string|undefined,writeWidget:string|undefined,api:ChallengeApi|undefined,records:RecordRow[]=[];
+ const sitekey=root.dataset.demoSitekey;let csrf='',pending=false,loginToken='',writeToken='',loginWidget:string|undefined,writeWidget:string|undefined,loginTheme:string|undefined,writeTheme:string|undefined,api:ChallengeApi|undefined,records:RecordRow[]=[];
  const tell=(message:string,error=false)=>{status.textContent=message;status.className='form-status '+(error?'error':'success');};
  function buttons(){loginButton.disabled=pending||!loginToken;byId<HTMLButtonElement>('demo-create').disabled=pending||!writeToken;for(const id of ['demo-update','demo-delete'])byId<HTMLButtonElement>(id).disabled=pending||!writeToken||!selected.value;}
- function challenge(kind:'login'|'write'){
-  if(!api||!sitekey||(kind==='login'?loginWidget:writeWidget)!==undefined)return;
+ function challenge(kind:'login'|'write',replace=false){
+  if(!api||!sitekey)return;
+  const currentTheme=document.documentElement.dataset.theme==='dark'?'dark':'light';
+  const currentWidget=kind==='login'?loginWidget:writeWidget;
+  const widgetTheme=kind==='login'?loginTheme:writeTheme;
+  if(currentWidget!==undefined&&!replace&&widgetTheme===currentTheme)return;
+  if(currentWidget!==undefined){api.remove(currentWidget);if(kind==='login'){loginWidget=undefined;loginTheme=undefined;loginToken='';}else{writeWidget=undefined;writeTheme=undefined;writeToken='';}}
   const container=kind==='login'?'#demo-login-challenge':'#demo-write-challenge';
   const clear=()=>{if(kind==='login')loginToken='';else writeToken='';buttons();};
-  const widget=api.render(container,{sitekey,action:kind==='login'?'demo-login':'feedback',size:(document.querySelector(container)?.clientWidth??0)<300?'compact':'flexible',theme:'auto',callback:(token)=>{if(kind==='login')loginToken=token;else writeToken=token;buttons();},'expired-callback':clear,'error-callback':()=>{clear();tell('安全驗證尚未完成，請重試。',true);}});
-  if(kind==='login')loginWidget=widget;else writeWidget=widget;
+  const widget=api.render(container,{sitekey,action:kind==='login'?'demo-login':'feedback',size:(document.querySelector(container)?.clientWidth??0)<300?'compact':'flexible',theme:currentTheme,callback:(token)=>{if(kind==='login')loginToken=token;else writeToken=token;buttons();},'expired-callback':clear,'error-callback':()=>{clear();tell('安全驗證尚未完成，請重試。',true);}});
+  if(kind==='login'){loginWidget=widget;loginTheme=currentTheme;}else{writeWidget=widget;writeTheme=currentTheme;}
  }
- function reset(kind:'login'|'write'){if(kind==='login')loginToken='';else writeToken='';const widget=kind==='login'?loginWidget:writeWidget;if(api&&widget!==undefined)api.reset(widget);buttons();}
+ function reset(kind:'login'|'write'){if(kind==='login')loginToken='';else writeToken='';const widget=kind==='login'?loginWidget:writeWidget;const widgetTheme=kind==='login'?loginTheme:writeTheme;const currentTheme=document.documentElement.dataset.theme==='dark'?'dark':'light';if(api&&widget!==undefined&&widgetTheme!==currentTheme)challenge(kind,true);else if(api&&widget!==undefined)api.reset(widget);buttons();}
+ window.addEventListener('aeust-theme-change',()=>{if(pending)return;if(loginWidget!==undefined)challenge('login');if(writeWidget!==undefined)challenge('write');});
  async function request(path:string,method='GET',body?:unknown,proof=''){
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
   try{

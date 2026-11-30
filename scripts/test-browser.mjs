@@ -3,22 +3,66 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-// Start npm run dev and either local API first. Test fixture text is stored locally.
-const base = (process.env.TEST_ORIGIN ?? 'http://127.0.0.1:4321') + '/aeust-life';
+// Start npm run dev and the local API first; API calls use the local adapter for Astro dev.
+const origin = process.env.TEST_ORIGIN ?? 'http://localhost:4321';
+const base = origin + '/aeust-life';
+const testApiOrigin = process.env.TEST_API_ORIGIN ?? (new URL(origin).port === '4321' ? 'http://127.0.0.1:8787' : undefined);
 const browser = await chromium.launch(process.platform === 'win32' ? { channel: 'msedge' } : {});
 const screenshots = new URL('../.local/screenshots/', import.meta.url);
 mkdirSync(screenshots, { recursive: true });
 try {
-  const context = await browser.newContext();
+  const context = await browser.newContext({ colorScheme: 'light' });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  if (testApiOrigin) {
+    await page.route('**/api/feedback', async route => {
+      const request = route.request();
+      const response = await fetch(`${testApiOrigin}/api/feedback`, {
+        method: request.method(),
+        headers: {
+          Origin: request.headers().origin ?? origin,
+          'Content-Type': request.headers()['content-type'] ?? 'application/json',
+        },
+        body: request.postData(),
+      });
+      await route.fulfill({
+        status: response.status,
+        headers: { 'Content-Type': response.headers.get('Content-Type') ?? 'application/json' },
+        body: await response.text(),
+      });
+    });
+  }
+  await page.goto(base + '/');
+  const theme = page.locator('#theme-select');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+  assert.equal(await theme.inputValue(), 'system');
+  await theme.selectOption('dark');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  assert.equal(await page.evaluate(() => localStorage.getItem('aeust-life-theme')), 'dark');
+  await page.goto(base + '/about/');
+  assert.equal(await page.locator('#theme-select').inputValue(), 'dark');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  await page.locator('#theme-select').selectOption('system');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+  await page.locator('#theme-select').selectOption('light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.waitForTimeout(100);
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+  await page.goto(base + '/feedback/');
+  assert.equal(await page.locator('#theme-select').inputValue(), 'light');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 960 });
     for (const route of ['/', '/explore/', '/events/', '/clubs/', '/hangouts/', '/food/', '/marketplace/', '/roadmap/', '/about/', '/feedback/']) {
       const res = await page.goto(base + route);
       assert.equal(res.status(), 200, route);
-      assert.equal(await page.locator('h1').count(), 1, route);
+      assert.equal(await page.locator('main h1').count(), 1, route);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       assert.equal(overflow, false, `${width}px ${route} horizontal overflow`);
     }
@@ -58,5 +102,5 @@ try {
   await noJsPage.goto(base + '/feedback/');
   assert.equal(await noJsPage.locator('#feedback-submit').isDisabled(), true);
   assert.equal(await noJsPage.locator('#feedback-form').getAttribute('method'), 'post');
-  console.log('Browser: 30 responsive route checks, real submission, validation, offline/429/503 retention, keyboard and no-JS safety passed.');
+  console.log('Browser: theme persistence/system sync, 30 responsive route checks, feedback validation/retention, keyboard and no-JS safety passed.');
 } finally { await browser.close(); }

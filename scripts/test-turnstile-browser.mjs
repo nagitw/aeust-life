@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-const origin = process.env.TEST_ORIGIN ?? 'http://127.0.0.1:4321';
+const origin = process.env.TEST_ORIGIN ?? 'http://localhost:4321';
 const browser = await chromium.launch(process.platform === 'win32' ? { channel: 'msedge' } : {});
 try {
   const page = await browser.newPage();
@@ -9,10 +9,16 @@ try {
     const html = (await response.text()).replace(/data-turnstile-sitekey="[^"]*"/g, '').replace('id="feedback-form"', 'id="feedback-form" data-turnstile-sitekey="synthetic-browser-key"');
     await route.fulfill({ response, body: html });
   });
-  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', route => route.fulfill({ contentType: 'text/javascript', body: `window.turnstile={render:(selector,options)=>{window.testChallenge=options;return 'synthetic-widget'},reset:()=>{window.testReset=(window.testReset||0)+1}}` }));
+  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', route => route.fulfill({ contentType: 'text/javascript', body: `let serial=0;window.testChallenges=[];window.testRemoved=[];window.turnstile={render:(selector,options)=>{window.testChallenge=options;window.testChallenges.push(options);return 'synthetic-widget-'+serial++},reset:()=>{window.testReset=(window.testReset||0)+1},remove:id=>window.testRemoved.push(id)}` }));
   await page.goto(origin + '/aeust-life/feedback/');
   await page.waitForFunction(() => !!window.testChallenge);
   const button = page.locator('#feedback-submit');
+  assert.equal(await page.evaluate(() => window.testChallenge.theme), 'light');
+  assert.equal(await button.isDisabled(), true);
+  await page.locator('#theme-select').selectOption('dark');
+  await page.waitForFunction(() => window.testChallenges.length === 2);
+  assert.equal(await page.evaluate(() => window.testChallenge.theme), 'dark');
+  assert.deepEqual(await page.evaluate(() => window.testRemoved), ['synthetic-widget-0']);
   assert.equal(await button.isDisabled(), true);
   await page.locator('#content').fill('隔離瀏覽器測試：請保留我的建議內容。');
   await page.evaluate(() => window.testChallenge.callback('synthetic-proof'));
@@ -40,5 +46,5 @@ try {
   await page.reload();
   await page.locator('#feedback-status.error').waitFor();
   assert.equal(await button.isDisabled(), true);
-  console.log('Turnstile browser lifecycle PASS (synthetic widget/upstream only): gating, expiry, header, failed-write retention, reset and script failure.');
+  console.log('Turnstile browser lifecycle PASS (synthetic widget/upstream only): persisted theme sync, token invalidation, gating, expiry, header, failed-write retention, reset and script failure.');
 } finally { await browser.close(); }

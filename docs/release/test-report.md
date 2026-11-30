@@ -2,6 +2,34 @@
 
 This report records local execution only. Old 2026-10-29 report results were not reused as current evidence.
 
+## Phase IV UI/UX verification — 2026-11-30
+
+This section is the current evidence for `feat/pilot-ui-refinement`, based on remote `release/pilot-1.0` HEAD/tree `34aa58f30539fffbad4a1ba605927ed720bd07ce`. All browser/API fixtures and screenshots are synthetic and local; this is not Cloudflare staging or production acceptance.
+
+| Check | Result |
+|---|---|
+| Astro frontend / Worker backend type check | PASS; Astro 32 files, 0 errors/warnings/hints |
+| Test TypeScript check | PASS |
+| Root test suite | 69 passed, 1 platform-specific POSIX backup permission/symlink test skipped on Windows |
+| Cloudflare Pages build and artifact checks | PASS; 12 static routes, base-path assets, redirects, CSP metadata, active navigation |
+| Local production-artifact HTTP/browser suite | PASS; 10 routes, local SQLite feedback write, theme persistence/system sync, feedback validation/retention, keyboard/no-JS, Turnstile lifecycle |
+| Demo browser workflow | PASS with synthetic identities, local SQLite and mocked widget/Siteverify; login, session reload, CRUD, logout, theme refresh, 4 viewport widths |
+| Club/Event/Food/Hangouts/PassItOn browser workflows | PASS; existing filters/search/empty states/keyboard interactions and responsive checks |
+| Light visual capture | 99 route/width screenshots; 0 page errors, overflows or route failures |
+| Dark visual capture | 99 route/width screenshots; 0 page errors, overflows or route failures |
+| Selected axe checks | 44 route/mode audits at 375px and 1440px; 0 WCAG 2 A/AA or 2.1 A/AA violations |
+
+Review screenshots (home and feedback, mobile 375px / desktop 1440px):
+
+| View | Light | Dark |
+|---|---|---|
+| Home mobile | [PNG](phase4-ui/home-light-mobile.png) | [PNG](phase4-ui/home-dark-mobile.png) |
+| Home desktop | [PNG](phase4-ui/home-light-desktop.png) | [PNG](phase4-ui/home-dark-desktop.png) |
+| Feedback mobile | [PNG](phase4-ui/feedback-light-mobile.png) | [PNG](phase4-ui/feedback-dark-mobile.png) |
+| Feedback desktop | [PNG](phase4-ui/feedback-light-desktop.png) | [PNG](phase4-ui/feedback-dark-desktop.png) |
+
+The public GitHub branches and local Git history did not contain two complete, separately identifiable GitHub Agent and Codex UI releases. The older `main` snapshot was compared with the selected release and does not include several current guide/demo pages; no older content was merged over the required release baseline. No live Cloudflare Turnstile, staging binding, remote D1 operation, or deployment is claimed.
+
 | Check | Observed result |
 |---|---|
 | frontend/backend type check | PASS, frontend0 errors/warnings/hints |

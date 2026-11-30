@@ -12,31 +12,64 @@ export function setupFeedbackForm() {
   let pending = false;
   let challengeToken = '';
   let widgetId: string | undefined;
-  type ChallengeApi = { render: (container: string, options: Record<string, unknown>) => string; reset: (id: string) => void };
+  type ChallengeApi = {
+    render: (container: string, options: Record<string, unknown>) => string;
+    reset: (id: string) => void;
+    remove: (id: string) => void;
+  };
   const sitekey = form.dataset.turnstileSitekey;
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   let challengeReady = !sitekey && local;
+  let api: ChallengeApi | undefined;
+  let renderedTheme: 'light' | 'dark' | undefined;
+  let themeChangedWhilePending = false;
   const updateSubmit = () => { button.disabled = pending || !challengeReady; };
   const unavailable = () => {
     challengeReady = false; challengeToken = ''; updateSubmit();
     status.textContent = '安全驗證尚未完成或已過期，請重新驗證。你的內容已保留。';
     status.className = 'form-status error';
   };
+  const currentTheme = (): 'light' | 'dark' => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  const renderChallenge = () => {
+    if (!api || !sitekey) return;
+    try {
+      if (widgetId !== undefined) api.remove(widgetId);
+      challengeToken = '';
+      challengeReady = false;
+      renderedTheme = currentTheme();
+      widgetId = api.render('#feedback-challenge', {
+        sitekey,
+        action: 'feedback',
+        size: (document.querySelector('#feedback-challenge')?.clientWidth ?? 0) < 300 ? 'compact' : 'flexible',
+        theme: renderedTheme,
+        callback: (token: string) => { challengeToken = token; challengeReady = true; updateSubmit(); },
+        'expired-callback': unavailable,
+        'error-callback': unavailable,
+      });
+    } catch {
+      unavailable();
+    }
+  };
+  window.addEventListener('aeust-theme-change', () => {
+    if (!api || !sitekey || renderedTheme === currentTheme()) return;
+    if (pending) {
+      themeChangedWhilePending = true;
+      challengeToken = '';
+      challengeReady = false;
+      updateSubmit();
+      return;
+    }
+    renderChallenge();
+  });
   if (sitekey) {
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.async = true; script.defer = true;
     script.addEventListener('error', unavailable);
     script.addEventListener('load', () => {
-      try {
-        const api = (window as Window & { turnstile?: ChallengeApi }).turnstile;
-        if (!api) { unavailable(); return; }
-        widgetId = api.render('#feedback-challenge', {
-          sitekey, action: 'feedback', size: (document.querySelector('#feedback-challenge')?.clientWidth ?? 0) < 300 ? 'compact' : 'flexible', theme: 'auto',
-          callback: (token: string) => { challengeToken = token; challengeReady = true; updateSubmit(); },
-          'expired-callback': unavailable, 'error-callback': unavailable,
-        });
-      } catch { unavailable(); }
+      api = (window as Window & { turnstile?: ChallengeApi }).turnstile;
+      if (!api) { unavailable(); return; }
+      renderChallenge();
     });
     document.head.append(script);
   } else if (!local) { unavailable(); }
@@ -83,9 +116,14 @@ export function setupFeedbackForm() {
     } finally {
       pending = false;
       if (sitekey) {
-        challengeReady = false; challengeToken = '';
-        try { if (widgetId !== undefined) (window as Window & { turnstile?: ChallengeApi }).turnstile?.reset(widgetId); }
-        catch { unavailable(); }
+        if (themeChangedWhilePending || renderedTheme !== currentTheme()) {
+          themeChangedWhilePending = false;
+          renderChallenge();
+        } else {
+          challengeReady = false; challengeToken = '';
+          try { if (widgetId !== undefined) api?.reset(widgetId); }
+          catch { unavailable(); }
+        }
       }
       updateSubmit();
       button.textContent = '送出我的想法 ↗';
