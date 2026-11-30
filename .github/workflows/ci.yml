@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm ci --prefix ticket-bot --ignore-scripts
       - run: npm run check:tests
       - run: npm test
       - run: npm run build
@@ -46,7 +47,6 @@ jobs:
           path: .local/release-ui/
           retention-days: 14
           include-hidden-files: true
-      - run: npm ci --prefix ticket-bot --ignore-scripts
       - run: npm --prefix ticket-bot run check
       - run: npm --prefix ticket-bot run build
       - run: npm --prefix ticket-bot test
