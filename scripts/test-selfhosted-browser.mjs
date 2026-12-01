@@ -27,7 +27,7 @@ try {
   const base = `http://127.0.0.1:${server.address().port}`;
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 960 });
-    for (const route of ['', 'explore/', 'events/', 'clubs/', 'food/', 'marketplace/', 'hangouts/', 'housing/', 'about/', 'roadmap/', 'feedback/']) {
+    for (const route of ['', 'explore/', 'events/', 'clubs/', 'food/', 'marketplace/', 'hangouts/', 'housing/', 'about/', 'feedback/']) {
       assert.equal((await page.goto(`${base}/${route}`)).status(), 200);
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, route);
@@ -44,5 +44,5 @@ try {
   assert.equal((await page.goto(`${base}/missing-page/`)).status(), 404);
   await page.getByRole('link', { name: '回到生活入口 ↗' }).click();
   assert.equal(new URL(page.url()).pathname, '/explore/');
-  console.log('Self-hosted browser: 22 responsive pages, no resource/page errors or API requests, unavailable feedback, navigation and 404 passed.');
+  console.log('Self-hosted browser: 20 responsive pages, no resource/page errors or API requests, unavailable feedback, navigation and 404 passed.');
 } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }

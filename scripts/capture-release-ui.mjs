@@ -37,7 +37,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   for (const width of (process.env.VISUAL_WIDTHS ? process.env.VISUAL_WIDTHS.split(',').map(Number) : [320,375,390,430,768,1024,1280,1440,1920])) {
     await page.setViewportSize({ width, height: 960 });
-    for (const route of ['', 'explore', 'events', 'clubs', 'hangouts', 'food', 'marketplace', 'housing', 'feedback', 'roadmap', 'about']) {
+    for (const route of ['', 'explore', 'events', 'clubs', 'hangouts', 'food', 'marketplace', 'housing', 'feedback', 'about']) {
       if (process.env.VISUAL_ROUTES && !process.env.VISUAL_ROUTES.split(',').includes(route || 'home')) continue;
       const response = await page.goto(`http://127.0.0.1:${server.address().port}/aeust-life/${route ? route + '/' : ''}`);
       await page.evaluate(() => document.fonts.ready);

@@ -20,6 +20,24 @@ This section is the current evidence for `feat/pilot-ui-refinement`, based on re
 | Dark visual capture | 99 route/width screenshots; 0 page errors, overflows or route failures |
 | Selected axe checks | 44 route/mode audits at 375px and 1440px; 0 WCAG 2 A/AA or 2.1 A/AA violations |
 
+## Public Roadmap retirement verification — 2026-12-02
+
+This change is based on latest `release/pilot-1.0` commit `6602b61b1c5c464dc4134fade39c1f3b74a967fe`. Public development status content and the Roadmap page were removed; internal status, release notes, issues, and historical visual baselines remain. No Sitemap generator or Sitemap file is configured in this repository.
+
+| Check | Result |
+|---|---|
+| Frontend / Worker and test TypeScript checks | PASS; Astro 31 files, 0 diagnostics |
+| Root test suite | 69 passed, 1 POSIX-only test skipped on Windows |
+| Standard Astro build / `test:build` | PASS; 10 public routes and 404; Roadmap output and links absent |
+| Cloudflare Pages build / artifact checks | PASS; 10 public routes and 404; navigation, assets, and four legacy redirect patterns verified |
+| Wrangler Pages local redirect check | PASS; `/roadmap`, `/roadmap/`, `/aeust-life/roadmap`, and `/aeust-life/roadmap/` each return 301 to `/aeust-life/` |
+| Browser route/theme/responsive checks | PASS; 27 route/viewport checks at 360px, 768px and 1440px; retired route returns 404 locally; no horizontal overflow |
+| Isolated production-artifact HTTP/browser suite | PASS; 9 service routes, feedback form, theme, Turnstile and no-JS checks |
+| Self-hosted build and route checks | PASS; 10 application routes plus 404 |
+| Self-hosted responsive browser checks | PASS; 20 route/viewport checks at 360px and 1440px |
+
+These are local builds, browser tests, and Wrangler Pages emulation only; no Cloudflare staging/production resources were changed and no deployment was performed. Archived UI regression reports and screenshots still describe the earlier public Roadmap version and are retained as historical evidence.
+
 Review screenshots (home and feedback, mobile 375px / desktop 1440px):
 
 | View | Light | Dark |

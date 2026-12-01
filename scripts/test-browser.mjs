@@ -59,16 +59,18 @@ try {
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 960 });
-    for (const route of ['/', '/explore/', '/events/', '/clubs/', '/hangouts/', '/food/', '/marketplace/', '/roadmap/', '/about/', '/feedback/']) {
+    for (const route of ['/', '/explore/', '/events/', '/clubs/', '/hangouts/', '/food/', '/marketplace/', '/about/', '/feedback/']) {
       const res = await page.goto(base + route);
       assert.equal(res.status(), 200, route);
       assert.equal(await page.locator('main h1').count(), 1, route);
+      assert.equal(await page.locator('.header-inner nav > a').count(), 3, `${width}px ${route} navigation links`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       assert.equal(overflow, false, `${width}px ${route} horizontal overflow`);
     }
     await page.goto(base + '/');
     await page.screenshot({ path: fileURLToPath(new URL(`home-${width}.png`, screenshots)), fullPage: true });
   }
+  assert.equal((await page.goto(base + '/roadmap/')).status(), 404, 'Retired roadmap route must not be served');
   for (const width of [360, 768, 1440]) {
     await page.goto(base + '/');
     await page.setViewportSize({ width, height: 960 });
@@ -122,5 +124,5 @@ try {
   await noJsPage.goto(base + '/feedback/');
   assert.equal(await noJsPage.locator('#feedback-submit').isDisabled(), true);
   assert.equal(await noJsPage.locator('#feedback-form').getAttribute('method'), 'post');
-  console.log('Browser: theme persistence/system sync, 30 responsive route checks, 3 sticky-header anchor checks, feedback validation/retention, keyboard and no-JS safety passed.');
+  console.log('Browser: theme persistence/system sync, 27 responsive route checks, retired roadmap route, feedback validation/retention, keyboard and no-JS safety passed.');
 } finally { await browser.close(); }
