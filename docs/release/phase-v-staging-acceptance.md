@@ -40,6 +40,27 @@ The Pages rollback procedure was checked against [Cloudflare Pages rollbacks](ht
 
 ## Deployment and acceptance results
 
-Deployment status: **PENDING**.
+Deployment status: **PAGES DEPLOYED; SECURITY ACCEPTANCE PARTIAL**.
 
-No deployment ID, post-deployment route/browser result, live Turnstile completion, authenticated Demo session, D1 CRUD, rate-limit threshold, CSRF/RBAC matrix, or replay test is claimed until recorded here.
+| Result | Evidence |
+|---|---|
+| Pages deployment | `2eda4a12-5d38-4d7a-8b78-27db7dadd5f5`, production branch label `release/pilot-1.0`, source metadata `f9494d4` (docs-only follow-up based on the merged PR tree) |
+| Deployment URL | `https://2eda4a12.aeust-life-staging.pages.dev`; stable site URL remains `https://aeust-life-staging.pages.dev/aeust-life/` |
+| Deployment contents | 20 files uploaded; existing `_worker.js` API-only proxy and `_routes.json` included. No separate API Worker deployment, D1 schema change, secret update, or resource creation. |
+| Prior deployment retained | `8be788d9-174f-4a2d-8483-f9160718ed75` remains the rollback target. |
+| Routes and responsive UI | 12 routes × 3 widths (360/768/1440px) × 2 themes = 72 checks passed; all routes returned 200, one main H1 each, no horizontal overflow, no uncaught page errors. |
+| Root route and API | `/` redirects with 302 to `/aeust-life/`; `/api/health` returned 200. Unauthenticated `GET /api/demo/session` returned 401. |
+| Cross-origin rejection | One synthetic, hostile-Origin `POST /api/demo/login` returned 403. No credentials or user data were sent. |
+| D1 schema and CRUD | Confirmed migrations `0001_feedback.sql` and `0002_pilot_governance.sql`. A single exact `[DEMO-SYNTHETIC]` row was inserted, updated, read in a separate invocation, deleted by exact ID and content, then verified absent. No migration or schema change occurred. This is direct D1 CRUD, not application/API CRUD. |
+| Turnstile | Existing public site key is configured and the official `api.js` endpoint returned 200. The browser test did not mount a challenge iframe: its request to a dynamically selected `*.challenges.cloudflare.com` hostname failed with `ERR_NAME_NOT_RESOLVED`. No challenge was solved and no authenticated request was attempted. |
+| TLS | After deployment, OpenSSL 3.5.9 verified the hostname certificate and negotiated TLS 1.3, `TLS_AES_256_GCM_SHA384`, and `X25519MLKEM768`. This is client-to-Cloudflare-edge only; origin, D1, and other service links are not covered. |
+| Security headers | CSP and `X-Content-Type-Options: nosniff` were present. `Strict-Transport-Security` was not present in the response. |
+| CI/regressions | Post-merge CI run `46697868985` passed all 28 steps, including type checks, tests, Pages checks, browser evidence, Worker build, and D1 tests. |
+
+### Remaining live acceptance
+
+- Successful real Turnstile challenge and Siteverify callback are **unverified** from this browser environment. The widget script loads, but the challenge subdomain resolution failure prevented a real challenge from appearing.
+- Demo login, persistent Session, logout/revocation, student/admin RBAC, application-level CRUD, CSRF token behavior, and replay rejection were **not** exercised live because no real challenge token was obtained. The unauthenticated 401 and hostile-Origin 403 are negative checks only.
+- Live rate-limit threshold behavior was not load-tested to avoid generating a burst against a shared staging service. Local/CI tests cover bounded rate-limit and explicit 429 behavior with synthetic requests.
+- The staging D1 synthetic row has been cleaned up and verified absent. No real student data was read or entered.
+- Pages rollback remains available via the recorded Cloudflare Dashboard target. Production was not touched.
