@@ -1,6 +1,12 @@
 # AEUST Life Pilot1.0 — Release status
 
-Current Phase: Phase IV UI/UX refinement on `feat/pilot-ui-refinement`, based on verified remote `release/pilot-1.0` commit `34aa58f`. **Production Readiness: NO-GO.** This branch is review-only; no Cloudflare resources, migrations, secrets, or deployments are changed.
+Current Phase: Phase V Staging acceptance following PR #1 merge (`88d365f428545e8a328fbf95950453574325e1cd`) into `release/pilot-1.0`. **Production Readiness: NO-GO.** Staging-only Pages deployment is separately tracked in `docs/release/phase-v-staging-acceptance.md`; Production, resource creation, D1 schema/data changes, secret changes, and Worker deployment remain out of scope.
+
+## Phase V Staging acceptance
+- PR #1 head `e19a5e28be6537153a11456fabf8f392296f2e49` merged as `88d365f428545e8a328fbf95950453574325e1cd`. All review threads were resolved; post-merge CI run `46697868985` passed.
+- Recorded the existing Pages production deployment, immutable URL, API Worker version, and exact Dashboard rollback target before upload. The rollback record and deployment scope are in `docs/release/phase-v-staging-acceptance.md`.
+- Read-only live checks confirmed the existing Staging project, homepage/API health, staging Turnstile configuration, Demo form, and applied D1 migrations. TLS 1.3 / `X25519MLKEM768` negotiated successfully at the Cloudflare edge with hostname certificate verification.
+- Deployment and live acceptance results remain pending in the Phase V report. No successful live authentication, D1 CRUD, rate-limit threshold, CSRF/RBAC matrix, or replay result is claimed yet.
 
 ## Phase IV UI/UX
 - Remote release HEAD and tree both verified exactly against `34aa58f30539fffbad4a1ba605927ed720bd07ce`; work is isolated in a clean feature worktree. The original audit workspace and its uncommitted changes remain untouched.
