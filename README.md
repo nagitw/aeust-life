@@ -105,7 +105,7 @@ npm run test:d1        # 隔離的本機 D1 migration 重跑與寫入
 
 ## 目前完成度
 
-- 首頁、探索、活動、社團、揪團、美食、二手、開發進度、關於、回饋與 404 的原始碼。
+- 首頁、探索、活動、社團、揪團、美食、二手、關於、回饋與 404 的原始碼。
 - 匿名回饋的前後端驗證、Unicode 字數、12 KiB body 上限、prepared statement、SQLite schema、CORS、蜜罐與限流 binding 設計。
 - 成功／失敗狀態、避免重複點擊、失敗保留內容、未啟用 JavaScript 時防止原生 GET 外洩。
 - 安全標頭、鍵盤 focus、skip link、響應式斷點與 reduced motion。

@@ -27,3 +27,7 @@ Evidence is under ignored .local/release-ui, not committed as student-facing pro
 Homepage dark375 screenshot actually inspected after token changes; original light320 overflow screenshot also inspected. Capturing all other images does not mean every image received manual review.
 
 Final follow-up result: acceptance-light and acceptance-dark each22/22 layout/hash checks PASS, with0 selected WCAG2 A/AA and2.1 A/AA violations at375/1440. Persistent hash manifests are docs/release/visual-baselines/{light,dark}.json; original PNGs remain in the ignored evidence artifact. Matching hashes prove unchanged pixels for tested pairs after semantic-label fixes, not manual review of every screenshot.
+
+## Public route inventory update — 2026-12-02
+
+The public roadmap page has been retired; the current visual capture route set contains ten routes and excludes `roadmap`. The eleven-route measurements and light/dark baseline manifests above are retained as historical development evidence and are not the current public route inventory. Cloudflare Pages redirects both `/roadmap[/]` and `/aeust-life/roadmap[/]` to `/aeust-life/`.

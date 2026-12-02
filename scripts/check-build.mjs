@@ -16,7 +16,6 @@ const routes = [
   'food',
   'marketplace',
   'housing',
-  'roadmap',
   'about',
   'feedback',
 ];
@@ -52,6 +51,7 @@ function localFileExists(link) {
 }
 
 assert.ok(existsSync(new URL('404.html', directory)), 'Missing 404 page');
+assert.ok(!existsSync(new URL('roadmap/index.html', directory)), 'Roadmap must not be a public page');
 for (const route of routes) assert.ok(existsSync(new URL(route ? `${route}/index.html` : 'index.html', directory)), `Missing route ${route}`);
 const pages = readdirSync(directory, { recursive: true }).filter(file => file.endsWith('.html'));
 for (const filename of pages) {
@@ -69,6 +69,7 @@ for (const filename of pages) {
   const html = readFileSync(page, 'utf8');
 
   assert.match(html, /lang="zh-Hant-TW"/);
+  assert.doesNotMatch(html, /href="\/aeust-life\/roadmap\/"|開發進度|BUILDING IN PUBLIC|還在施工|看看我們走到哪了/);
   assert.match(html, /<h1(?:\s|>)/);
   assert.match(html, /id="main"/);
   assert.match(html, /http-equiv="Content-Security-Policy"/, 'GitHub Pages requires an HTML CSP fallback');

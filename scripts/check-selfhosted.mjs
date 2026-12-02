@@ -9,11 +9,12 @@ assert.match(release, /^build-[A-Za-z0-9_-]+$/);
 export const directory = resolve(parent, release);
 const files = readdirSync(directory, { recursive: true }).map(file => file.replaceAll('\\', '/'));
 const pages = files.filter(file => file.endsWith('.html'));
-for (const route of ['', 'about/', 'clubs/', 'events/', 'explore/', 'feedback/', 'food/', 'hangouts/', 'housing/', 'marketplace/', 'roadmap/']) {
+for (const route of ['', 'about/', 'clubs/', 'events/', 'explore/', 'feedback/', 'food/', 'hangouts/', 'housing/', 'marketplace/']) {
   assert.ok(pages.includes(`${route}index.html`), `Missing ${route}index.html`);
 }
+assert.ok(!pages.includes('roadmap/index.html'), 'Roadmap must not be a public page');
 assert.ok(pages.includes('404.html'));
-assert.equal(pages.length, 12);
+assert.equal(pages.length, 11);
 function checkLink(link, source, css = false) {
   if (/^(?:data:|https?:|mailto:|tel:|\/\/)/i.test(link)) return;
   const sourcePath = source.endsWith('index.html') ? source.slice(0, -10) : source;
@@ -44,4 +45,4 @@ const feedback = readFileSync(resolve(directory, 'feedback/index.html'), 'utf8')
 assert.match(feedback, /回饋功能暫不可用/);
 assert.doesNotMatch(feedback, /<form\b|<textarea\b|action="\/api/);
 assert.ok(!files.includes('_headers'), 'Cloudflare metadata must not be distributed as Caddy configuration');
-console.log(`Self-hosted: 12 pages, local links/fragments/assets, no GitHub prefix, feedback disabled. ${directory}`);
+console.log(`Self-hosted: ${pages.length} pages, local links/fragments/assets, no GitHub prefix, feedback disabled. ${directory}`);
